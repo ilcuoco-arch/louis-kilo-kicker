@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Louis’ Kilo-Kicker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d7d42"><meta name="robots" content="noindex">
+<meta name="description" content="Gewichte üben als Fußball-Manager"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--c1:#1f56c4;--c1i:#fff;--c2:#fff;--ink:#16241c;--card:#fffdf5;--line:#d9d6c4;--soft:#f1eedd;--amber:#ffc53d;--ok:#1b8a4b;--no:#c4492b;--disp:"AvenirNextCondensed-Heavy","Avenir Next Condensed","Roboto Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font:18px/1.4 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:repeating-linear-gradient(180deg,#1d7d42 0 90px,#1a733c 90px 180px) fixed;min-height:100vh;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--amber);outline-offset:2px}
+.view{display:none;max-width:760px;margin:0 auto;padding:12px 12px 40px}.view.on{display:block}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:34px}h2{font-size:26px}h3{font-size:20px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 0 #0d4a24}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 20px;border-radius:14px;background:var(--c1);color:var(--c1i);font-weight:800;box-shadow:0 4px 0 #0005;border:2px solid #0002}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+.btn.w{width:100%}.btn.hell{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.45}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#fff}.top .sp{flex:1;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#0f1713;color:var(--amber);border-radius:99px;padding:8px 14px;font-weight:800;min-height:44px;font-variant-numeric:tabular-nums}
+.rund{width:48px;height:48px;border-radius:50%;background:#0f1713;color:#fff;font-size:21px;flex:none;display:grid;place-items:center}
+svg:not(svg svg){display:block;width:100%;height:auto}
+.szene{border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #0d4a24;margin-bottom:12px;position:relative;background:#8fd3f4}
+.blase{background:#fff;border-radius:16px;padding:12px 14px;position:relative}
+.rede{display:flex;gap:10px;align-items:center}.rede>.fig{width:78px;flex:none}.rede .blase{flex:1;box-shadow:inset 0 0 0 2px var(--line)}
+.menue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.menue button{background:var(--card);border-radius:14px;padding:8px 2px;font-size:14px;font-weight:700;box-shadow:0 4px 0 #0d4a24;min-height:68px}.menue b{display:block;font-size:25px;line-height:1.2}
+.st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:0 4px 0 #0d4a24;min-height:76px}
+.st .em{font-size:36px;width:46px;text-align:center;flex:none}.st .tx{flex:1;min-width:0}.st small{display:block;font-size:15px;color:#4d5b52}.st .ste{color:#b27800;font-size:17px;letter-spacing:1px;white-space:nowrap}
+.st.next{outline:4px solid var(--amber)}.tag{display:inline-block;background:var(--amber);color:#2b2000;font-size:13px;font-weight:800;border-radius:6px;padding:1px 7px;margin-top:2px}
+.st:disabled{opacity:.65}
+/* Spiel */
+.tafel{background:#0f1713;color:#fff;border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-family:var(--disp);font-size:15px;flex:1;min-width:0}
+.tafel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tafel span:last-of-type{text-align:right}.tafel b{color:var(--amber);font-size:24px;font-variant-numeric:tabular-nums}
+.angriff{display:flex;justify-content:center;gap:10px;margin:0 0 10px;color:#fff;font-size:16px;flex-wrap:wrap}
+.angriff .a{display:flex;gap:4px;align-items:center;background:#0f171366;padding:5px 8px;border-radius:99px}.angriff i{width:12px;height:12px;border-radius:50%;background:#ffffff40;display:block}.angriff i.ok{background:#fff}.angriff i.nx{background:var(--amber)}.angriff i.hm{background:none;box-shadow:inset 0 0 0 3px #fff}.angriff .t{opacity:.4}.angriff .t.go{opacity:1}
+.frage{font-size:22px;font-weight:700;line-height:1.3;display:flex;gap:8px;align-items:flex-start}.frage .q{flex:1}.frage.lang{font-size:19px}
+.ohr{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:20px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1.05;text-align:center;font-weight:800;margin:0 1px}.fr i{font-style:normal;border-bottom:2px solid;padding:0 2px}
+.waage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;position:relative}
+.schale{display:flex;flex-wrap:wrap-reverse;align-items:flex-start;align-content:flex-start;justify-content:center;gap:3px;min-height:78px;border-bottom:7px solid #6e7b86;border-radius:0 0 10px 10px;padding:0 4px 1px}
+.schale .e{font-size:40px;line-height:1}.schale.viel .e{font-size:32px}
+.fuss{grid-column:1/3;height:16px;margin:-10px 14% 0;background:#49545e;border-radius:0 0 12px 12px}
+.stein{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;background:linear-gradient(90deg,#8794a0,#c4cdd5 35%,#78858f);color:#10181f;border-radius:6px;font-weight:800;font-size:13px;padding-bottom:3px;margin-top:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stein:before{content:"";position:absolute;top:-8px;left:50%;width:46%;max-width:22px;height:9px;transform:translateX(-50%);background:#5d6972;border-radius:6px 6px 0 0}
+.stein.kg{background:linear-gradient(90deg,#b8862b,#f1cd72 35%,#a5751f)}.stein.kg:before{background:#8a631a}
+.steine{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-end;margin-top:14px}
+.balken{display:grid;grid-template-columns:repeat(4,1fr);height:52px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:16px;position:relative}.balken i{border-right:2px dashed #16241c55}.balken i.v{background:var(--c1)}.balken:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+.felder{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin:14px 0 10px}
+.feld{display:flex;align-items:center;gap:6px;font-weight:800;font-size:22px}.feld button{min-width:112px;height:54px;border-radius:12px;border:3px solid var(--line);background:#fff;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.feld button.on{border-color:var(--c1);box-shadow:0 0 0 3px var(--amber)}
+.tasten{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tasten button{height:52px;border-radius:12px;background:var(--soft);font-size:24px;font-weight:800;box-shadow:0 3px 0 #c9c5ae}.tasten button:active{transform:translateY(2px);box-shadow:none}.tasten button:disabled{opacity:.25}
+.tasten+.btn{margin-top:10px}
+.antw{display:grid;gap:10px;margin-top:16px}.antw button{min-height:68px;border-radius:14px;background:var(--soft);font-size:23px;font-weight:800;box-shadow:0 4px 0 #c9c5ae;padding:8px}.antw.zwei{grid-template-columns:1fr 1fr}.antw.drei{grid-template-columns:repeat(3,1fr)}.antw.drei button{font-size:36px}
+.gut{background:var(--ok)!important;color:#fff!important;box-shadow:none!important}.schl{background:#f6d5cb!important;box-shadow:inset 0 0 0 3px var(--no)!important}
+.sel{background:var(--c1)!important;color:var(--c1i)!important}
+.cmp{display:grid;grid-template-columns:1fr 64px 1fr;gap:8px;align-items:center;margin-top:18px;text-align:center;font-size:27px;font-weight:800}.cmp .k{border:3px dashed var(--line);border-radius:50%;height:64px;display:grid;place-items:center;font-size:34px}
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.karten button{min-height:60px;border-radius:12px;background:var(--soft);font-size:20px;font-weight:800;box-shadow:0 3px 0 #c9c5ae;position:relative}.karten small{display:block;font-size:14px;font-weight:700;opacity:.85}.karten button.weg{opacity:.3}
+.reihe{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:56px;align-items:center}.reihe button,.reihe div{flex:1 1 56px;min-height:52px;border-radius:12px;border:3px dashed var(--line);font-size:17px;font-weight:800;display:grid;place-items:center;text-align:center;padding:2px}.reihe .voll{background:var(--c1);color:var(--c1i);border:0}
+.platz{background:#25904d;border-radius:14px;margin:14px 0 10px;display:grid;grid-template-columns:2fr 18px 3fr;gap:6px;padding:10px;position:relative;color:#fff}.platz .h{display:flex;gap:6px}.platz .h button{flex:1;height:60px;border-radius:10px;background:#ffffff26;border:2px solid #ffffffb0;font-size:30px;font-weight:800;color:#fff;min-width:0}.platz .h button.on{background:#fff;color:var(--ink);box-shadow:0 0 0 4px var(--amber)}.platz .m{background:linear-gradient(#fff,#fff) center/5px 100% no-repeat;position:relative}.platz .m:after{content:",";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:900 74px/60px Georgia,serif;color:var(--amber);text-shadow:0 0 3px #0f1713,0 0 3px #0f1713}.platz .l{font-weight:800;text-align:center;font-size:15px}
+.regal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin-top:10px;align-items:end;justify-items:center}.regal button{min-height:52px;min-width:48px;display:flex;align-items:flex-end;justify-content:center}.regal button.weg{opacity:.18}
+.pfanne{min-height:92px;border-bottom:8px solid #49545e;border-radius:0 0 14px 14px;display:flex;flex-wrap:wrap-reverse;gap:3px;justify-content:center;align-items:flex-start;align-content:flex-start;padding:2px 6px;margin-top:10px}.pfanne button{padding:0 1px}
+.hinweis{color:#4d5b52;font-size:16px;text-align:center;margin-top:8px}
+.rueck{position:sticky;bottom:8px;margin-top:10px;border-radius:18px;padding:12px;background:#fff;box-shadow:0 0 0 4px var(--no),0 8px 24px #0006;z-index:5}.rueck.g{box-shadow:0 0 0 4px var(--ok),0 8px 24px #0006}.rueck.t{box-shadow:0 0 0 4px var(--amber),0 8px 24px #0006}
+.rueck .rede .blase{box-shadow:none;padding:4px}.rueck .fig{width:62px}.rueck b{font-size:20px}
+.wackel{animation:w .35s}@keyframes w{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hops{animation:h .5s}@keyframes h{40%{transform:translateY(-14px) rotate(-4deg)}}
+/* Torschuss */
+#tor{position:relative;width:100%;aspect-ratio:36/27;border-radius:18px;overflow:hidden;touch-action:none;cursor:crosshair;box-shadow:0 4px 0 #0d4a24;background:#8fd3f4}
+#tor>svg{position:absolute;inset:0;height:100%}#tw{position:absolute;font-size:min(19vw,140px);line-height:1;transform:translate(-50%,-50%);pointer-events:none}#ba{position:absolute;font-size:min(15vw,104px);line-height:1;transform:translate(-50%,-50%);pointer-events:none}
+.ruf{position:absolute;left:0;right:0;top:36%;text-align:center;font:800 min(17vw,110px)/1 var(--disp);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;pointer-events:none;animation:p .4s}@keyframes p{from{transform:scale(.3)}70%{transform:scale(1.15)}}
+.gross{font-size:60px;text-align:center;line-height:1.1}
+.mitte{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+.ware{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:13.5px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-weight:700;line-height:1.2;min-height:112px;border:3px solid transparent;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.ware .e{font-size:36px;line-height:1.15}.ware.hab{background:#dcefdc}.ware.an{border-color:var(--c1)}.ware.wahl{border-color:var(--amber)}.ware .pr{font-weight:800;font-variant-numeric:tabular-nums}.ware .hb{position:absolute;top:-6px;right:-4px;background:var(--no);color:#fff;border-radius:8px;padding:1px 6px;font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}.tabs button{flex:1 0 auto;background:#0f1713;color:#fff;border-radius:12px;padding:6px 4px;font-weight:800;font-size:14px;min-height:56px;display:grid;place-items:center;line-height:1.25}.tabs button b{font-size:20px}.tabs button.an{background:var(--amber);color:#2b2000}
+.farben{display:flex;flex-wrap:wrap;gap:8px}.farben button{width:48px;height:48px;border-radius:50%;border:3px solid #0003}.farben button.an{box-shadow:0 0 0 4px var(--card),0 0 0 8px var(--ink)}
+.namen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.namen button{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;min-height:48px}
+input,select{font:inherit;padding:12px;border-radius:12px;border:3px solid var(--line);width:100%;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.fakt{background:var(--soft);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:8px}.fakt .e{font-size:40px}.fakt.zu{opacity:.55}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
+ul.m{list-style:none;padding:0}ul.m li{padding:8px 0 8px 34px;position:relative;font-size:20px;font-weight:600}ul.m li:before{content:"⚽";position:absolute;left:0}
+.bsp{background:#0f1713;color:var(--amber);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:21px;margin:8px 0 14px}
+.zeile{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0}
+body.sym{display:grid;place-items:center;background:#1d7d42;height:100vh;padding:0}body.sym .fig{width:78vmin}
+@media(min-width:620px){body{font-size:20px}.tafel{font-size:20px}.st small,.menue button{font-size:17px}.antw button,.karten button{min-height:92px;font-size:28px}.karten small{font-size:18px}.tasten button{height:66px;font-size:28px}.schale{min-height:110px}.schale .e{font-size:56px}.schale.viel .e{font-size:46px}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.ware{font-size:16px}.karten{grid-template-columns:repeat(3,1fr)}.frage{font-size:26px}.frage.lang{font-size:22px}.regal{grid-template-columns:repeat(7,1fr)}.rueck .fig{width:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nw{white-space:nowrap}.ware .mini{width:64px}.ware .mini svg{margin:-2px 0}
+.ware .mini.sp{width:72px}.ware .mini.st0{width:100%;border-radius:9px;overflow:hidden}.ware .mini.st0 svg{height:66px;margin:0}
+.arme{opacity:0}.jubel .arme{opacity:1}.jubel .fans{animation:ju .38s ease-in-out infinite alternate}.jubel .fans:nth-of-type(2n){animation-delay:-.19s}@keyframes ju{to{transform:translateY(-6px)}}.ohh .fans{transform:translateY(3px);transition:transform .5s}
+.wipp{animation:wi 1.5s ease-in-out infinite alternate}@keyframes wi{to{transform:translateY(-4px)}}
+/* Fußball-Look der Aufgaben */
+.sts,.regal button{line-height:0}.schale{border-bottom:9px solid #2f9e52;box-shadow:0 2px 0 #fff inset;border-radius:0 0 8px 8px;gap:2px;padding:0 2px 1px}.schale:after{content:none}
+.fuss{height:26px;margin:-10px 20% 0;background:#1d7d42;border-radius:0 0 40px 40px;display:grid;place-items:center;z-index:-1}.waage{z-index:0}.fuss span{font-size:22px;line-height:1;margin-top:4px}
+.pfanne{border:0;border-radius:12px;background:linear-gradient(#e9f6ec 70%,#2f9e52 70% 73%,#38ab60 73%);min-height:96px;padding:6px 6px 8px}.bank{font-weight:800;font-size:15px;text-align:center;margin-top:8px}.regal{background:linear-gradient(#0000 0 100%);border-top:5px solid #b9793f;padding-top:8px;gap:6px}
+.balken{border-color:#fff;outline:3px solid var(--ink);background:repeating-linear-gradient(90deg,#8fbf9b 0 12.5%,#9ccaa7 12.5% 25%);height:64px}.balken i{border-right:2px dashed #fffc}.balken i:last-child{border:0}.balken i.v{background:repeating-linear-gradient(90deg,#1f8d46 0 50%,#2aa155 50% 100%)}.balken:after{background:#fff}.balken:before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-19px;border:3px solid #fff;border-radius:50%;z-index:1}
+.tri{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:74px}.tri svg{position:absolute;inset:0;width:100%!important;height:100%!important}.tri .tl{position:relative;font-weight:800;line-height:1.15;padding:2px 0 0;white-space:nowrap}.tri .tk{fill:#fff}.tri .ts{fill:var(--c1)}.tri .tr{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tri.an .tk{fill:var(--c1)}.tri.an .ts{fill:var(--c2)}.tri.an .tl{color:var(--c1i)}.tri.gast .tk{fill:#39424e}.tri.gast .ts{fill:#ffc53d}.tri.gast .tl{color:#fff}.tri.gramm .tk{fill:#ffd45e}.tri.gramm .ts{fill:#16241c}.tri.gramm .tl{color:#16241c}.tri.richtig .tk{fill:var(--ok)}.tri.richtig .ts{fill:#fff}.tri.richtig .tl{color:#fff}.tri.gew .tr{stroke:var(--amber);stroke-width:6}
+.karten button{background:none;box-shadow:none;padding:0;min-height:78px}.karten button:active{transform:translateY(2px)}.karten .tl{font-size:18px}
+.cmp{grid-template-columns:1fr 56px 1fr;gap:4px;background:#2f9e52;border-radius:14px;padding:12px 4px;font-size:23px}.cmp .tri{min-height:104px}.cmp .k{background:#fff;border:3px solid var(--ink);height:56px}
+.reihe{background:#2f9e52;border-radius:14px;padding:8px}.reihe div{border-color:#fffc;color:#fff}
+.platz .h button{height:64px;padding:0;overflow:hidden}.platz .h .tri{min-height:0}.platz .h .tl{font-size:27px}.platz .h button.on .tri.an .tr{stroke:var(--amber)}
+.torw{margin-top:16px;border:8px solid #fff;border-bottom:0;outline:2px solid var(--ink);border-radius:6px 6px 0 0;padding:12px 10px 14px;background:repeating-linear-gradient(0deg,#fff5 0 1px,#0000 1px 12px),repeating-linear-gradient(90deg,#fff5 0 1px,#0000 1px 12px),#2c5a43}.torw .antw{margin:0}.torw .antw button{background:#fffdf5}
+.var{width:190px;margin:12px auto 0;background:#0f1713;border-radius:12px;padding:6px 10px 10px;text-align:center}.var b{color:#7ff;font-size:14px;letter-spacing:1px}.var div{background:#cfeefc;border-radius:6px;padding:4px 34px 0}
+.led{margin-top:14px;background:#0f1713;color:var(--amber);border:4px solid #3a4651;border-radius:12px;padding:16px 8px;text-align:center;font-weight:800;font-size:23px;font-variant-numeric:tabular-nums}
+.wechsel{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 12px;background:#0f1713;border:4px solid #3a4651;border-radius:16px;padding:8px}.wechsel>div{border-radius:8px;padding:6px 4px 10px;text-align:center;background:#1b2621}.wechsel small{display:block;font-size:14px;font-weight:800}.wechsel b{font-size:25px;white-space:nowrap}.raus{color:#ff8f7d}.rein{color:#6fe796}.rein .tipp{display:inline-block;min-width:34px;border-bottom:3px solid}
+.szt{height:66px;margin-top:10px;border-radius:12px;background:linear-gradient(#d3effc 62%,#38ab60 62%);display:flex;align-items:flex-end;justify-content:center;gap:12px;padding-bottom:7px;font-size:30px;line-height:1;overflow:hidden}.szt .fi{width:auto}.szt .fi svg{height:58px;width:auto!important}.szt .huet{color:#f07a13;font-size:20px;letter-spacing:8px}.szt .netz{border:2px dashed #7d8994;border-top:0;border-radius:0 0 22px 22px;padding:2px 10px 4px;font-size:25px;background:#fff8}
+.szt .kuchen{display:grid;gap:2px;height:56px;aspect-ratio:1.5;background:#8a4b2a;padding:3px;border-radius:4px}.szt .kuchen i{background:#f7a8b8;border-radius:1px}.szt .bilder{display:flex;gap:8px}.szt .bilder i{background:#fff;border:2px solid var(--ink);border-radius:5px;height:56px;width:40px;padding:2px}.szt .bilder svg{height:48px!important;width:auto}.szt .leine{display:flex;gap:2px;border-top:3px solid #7a5232;align-self:center}.szt .leine{max-width:96%}.szt .leine .tri{flex:0 1 42px;width:42px;min-width:0;min-height:0;height:auto;aspect-ratio:1.15}.szt .treff{display:flex;gap:34px}.szt i{font-style:normal}.szt .treff i:first-child{transform:scaleX(-1)}
+@media(min-width:620px){.karten button{min-height:104px}.tri{min-height:100px}.karten .tl{font-size:25px}.cmp{font-size:34px;padding:18px}.cmp .tri{min-height:150px}.led,.wechsel b{font-size:34px}.szt{height:92px;font-size:46px}.szt .fi svg{height:82px}.platz .h button{height:90px}.platz .h .tl{font-size:38px}.steinsp{zoom:1.35}}
+/* Spielkalender */
+.kz{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.kz span{font-weight:700}.zw{color:#fff;margin:18px 2px 8px}
+.paar{display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:12px;padding:6px 10px;margin-bottom:6px;min-height:60px}.paar .em{font-size:32px;width:38px;text-align:center;flex:none}.paar .tx{flex:1;min-width:0;line-height:1.2}.paar .tx .d{font-size:19px}.paar small{display:block;font-size:14px;color:#4d5b52}.paar .erg{font-weight:800;font-size:15px;text-align:right;white-space:nowrap;line-height:1.3}.paar .erg i{font-style:normal;color:#b27800}.paar.fertig{background:#dcefdc}.anpf{background:var(--amber);color:#2b2000;border-radius:9px;padding:7px 10px}.abpf{margin:8px 2px 10px}
+.bil{display:grid;grid-template-columns:repeat(3,1fr);background:#0f1713;color:#fff;border-radius:12px;padding:8px;text-align:center;font-size:15px;margin-bottom:12px}.bil b{display:block;font:800 28px/1.1 var(--disp);color:var(--amber)}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.kal span{font-size:14px;font-weight:800}.kal button{height:58px;border-radius:10px;background:var(--soft);padding:3px 0;min-width:0;overflow:hidden}.kal small{display:block;font-size:12.5px;letter-spacing:-.4px;font-weight:700;white-space:nowrap}.kal b{font-size:21px;line-height:1.35;display:block;white-space:nowrap}.kal .voll{background:var(--ok);color:#fff}.kal .teil{background:#dcefdc}.kal .teil b{font-size:16px;line-height:1.8}.kal .gross1{background:var(--amber)}.kal .alt{opacity:.55}.kal .leer{opacity:.3}.kal .heute{box-shadow:inset 0 0 0 3px var(--ink)}.kal .aus{outline:3px solid var(--c1);outline-offset:1px}
+@media(min-width:620px){.kal button{height:84px}.kal small{font-size:16px}.kal b{font-size:34px}.kal .teil b{font-size:24px}.paar .tx .d{font-size:24px}.paar small,.bil{font-size:17px}.paar .erg{font-size:19px}}
+.kal i{font-style:normal}.kal i.zwei{font-size:17px;letter-spacing:-1px}@media(min-width:620px){.kal i.zwei{font-size:30px}}
+.reihe{gap:5px}.reihe button,.reihe div{flex:1 1 46px;min-width:0;font-size:15px;white-space:nowrap}.balken+.balken{margin-top:6px}.balken:has(+.balken),.balken+.balken{height:42px}.balken:has(+.balken):before,.balken+.balken:before{width:26px;height:26px;margin:-15px}
+@media(min-width:620px){.reihe button,.reihe div{font-size:24px;min-height:70px}}
+/* Selbst im Tor, Anzeigetafel, Turnier */
+#gk{position:absolute;left:50%;top:43%;width:21%;transform:translate(-50%,-50%);pointer-events:none}#gk i{position:absolute;font-style:normal;font-size:min(7vw,50px);line-height:1;top:46%;left:-14%}#gk i+i{left:auto;right:-14%;transform:scaleX(-1)}#sz{position:absolute;left:30%;top:88%;font-size:min(17vw,125px);line-height:1;transform:translate(-50%,-50%) scaleX(-1);pointer-events:none}
+.tafel b{white-space:nowrap;font-size:26px}
+.anz{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#0f1713;color:#fff;border:4px solid #3a4651;border-radius:12px;padding:8px;margin:8px 0 12px;text-align:center;font-weight:800;font-size:15px;line-height:1.15}.anz span{overflow-wrap:anywhere}.anz b{color:var(--amber);font:800 42px/1 var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zweik{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zweik .btn{padding:8px 4px}.zweik small{display:block;font-size:14px;font-weight:700;color:#4d5b52}
+.rangk{display:flex;width:100%;align-items:center;gap:12px;text-align:left}.rangk>span:first-child{font-size:38px;line-height:1}.rangk>span:nth-child(2){flex:1}.rangk .d{font-size:23px}.rangk small{display:block;font-size:16px}
+.rang{margin-top:8px;font-variant-numeric:tabular-nums}.rang th{font-size:13px}.rang td{padding:8px 3px;white-space:nowrap}.rang th:nth-child(n+3),.rang td:nth-child(n+3){text-align:right;padding-left:7px}.rang td:first-child{font-weight:800;width:42px}.rang td:nth-child(2){max-width:0;width:60%}.rang td span{display:block;overflow:hidden;text-overflow:ellipsis}.rang i{font-style:normal;font-size:11px;margin-left:2px}.rang .auf{color:#1b8a4b}.rang .ab{color:#c4492b}.rang .ich td{background:var(--c1);color:var(--c1i);font-weight:800}.rang .ich i{color:inherit}
+.erz{display:grid;grid-template-columns:46px 1fr auto;gap:6px;align-items:center;padding:8px 10px;margin-top:6px;background:var(--soft);border-radius:10px;font-weight:700}.erz.sieg{background:#dcefdc}.erz b{font:800 22px/1 var(--disp);white-space:nowrap}.erz.zwei{grid-template-columns:1fr auto 1fr;font-size:15px}.erz.zwei span:first-child{text-align:right}
+@media(min-width:620px){.anz{font-size:22px}.anz b{font-size:64px}.tafel b{font-size:32px}.rang{font-size:20px}.rang th{font-size:16px}.erz.zwei{font-size:19px}}
+.rang .ich td span{white-space:normal;overflow-wrap:anywhere}.erz.zwei span{overflow-wrap:anywhere}
+</style></head><body>
+<main class="view" id="start"></main><main class="view" id="home"></main><main class="view" id="merk"></main><main class="view" id="spiel"></main><main class="view" id="shop"></main><main class="view" id="album"></main><main class="view" id="buero"></main><main class="view" id="kalender"></main><main class="view" id="tabelle"></main>
+<script id="stoff">
+/* ===== STOFF: alle Aufgaben werden hier erzeugt und intern in Gramm gerechnet ===== */
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rs=(a,b,s)=>a+s*r(0,Math.floor((b-a)/s));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const NB='\u202f';
+const tsd=n=>String(n).replace(/\B(?=(\d{3})+$)/g,NB);
+const G=g=>tsd(g)+' g';
+const K=g=>(g/1000).toFixed(3).replace('.',',')+' kg';
+const Kk=g=>String(g/1000).replace('.',',')+' kg';
+const M=g=>g<1000?G(g):g%1000?`${Math.floor(g/1000)} kg ${g%1000} g`:`${g/1000} kg`;
+const BR={250:'¼ kg',500:'½ kg',750:'¾ kg',1250:'1¼ kg',1500:'1½ kg',2500:'2½ kg'};
+const EUR=c=>(c/100).toFixed(2).replace('.',',')+' €';
+const REST=[500,200,200,100,50,20,20,10,5,2,2,1];
+const steine=g=>{const o=[];while(g>=1000){o.push(1000);g-=1000}for(const s of REST)if(g>=s){o.push(s);g-=s}return o};
+const summe=a=>a.reduce((x,y)=>x+y,0);
+const plus=a=>a.map(x=>x===1000?'1000':x).join(' + ');
+
+const DING=[['⚽','der Fußball','wiegt',410,450],['👟','der Fußballschuh','wiegt',210,290],['👕','das Trikot','wiegt',140,190],['🧤','die Torwarthandschuhe','wiegen',230,390],['🥤','der Becher Schorle','wiegt',310,480],['🥖','das Brot','wiegt',350,750]];
+const SCHWER=[['🍍','die Ananas','wiegt',1050,1700],['🎒','die Sporttasche','wiegt',2200,4800],['🏆','der Schulpokal','wiegt',1050,1900],['🍉','die Melone','wiegt',2100,4500]];
+const KNAPP=[['🍍','die Ananas','wiegt'],['🏆','der Schulpokal','wiegt'],['🥖','das große Brot','wiegt'],['🍇','die Trauben','wiegen']];
+const VIEL=[['🍎','Äpfel','ein Apfel',120,200],['🍌','Bananen','eine Banane',110,190],['🥨','Brezeln','eine Brezel',80,120],['🍐','Birnen','eine Birne',130,220],['🍋','Zitronen','eine Zitrone',80,130],['⚽','Fußbälle','ein Fußball',410,450]];
+const num=(q,f,o)=>({k:'num',q,f:Array.isArray(f)?f:[f],...o});
+const vr=(claim,ok,why)=>({k:'var',q:`Hantel ruft: „${claim}“ Stimmt das?`,claim,ok,why});
+
+const T={
+ summe(L,schwer){const d=pick(schwer?SCHWER:DING),g=rs(d[3],d[4],L>1?5:10),s=steine(g);
+  return num(`Wie viel ${d[2]} ${d[1]}?`,{u:'g',a:g},{vis:{t:'waage',l:[d[0]],r:s},tip:schwer?'Jedes 1-kg-Stück zählt 1000 g. Dann den Rest dazu.':'Rechne alle Gewichtssteine zusammen. Fang mit dem größten an.',why:`${plus(s)} = ${tsd(g)}. Also ${G(g)}.`})},
+ gegen(L){const d=pick(DING),g=rs(d[3],d[4],10),c=pick([20,50,100]),s=steine(g+c);
+  return num(`Wie viel ${d[2]} ${d[1]}?`,{u:'g',a:g},{vis:{t:'waage',l:[d[0],c],r:s},falle:g+c,falleT:`Links steht noch ein Stein mit ${c} g. Den musst du abziehen.`,tip:`Rechts sind es ${G(g+c)}. Links hilft ein Stein mit. Zieh ihn ab.`,why:`Rechts ${G(g+c)}, minus ${c} g Stein links: ${G(g)}.`})},
+ knapp(L){const d=pick(KNAPP),c=L>1?pick([20,30,40,50,70,80,120,150]):pick([20,50,100]),s=steine(c),g=1000-c;
+  return num(`Wie viel ${d[2]} ${d[1]}?`,{u:'g',a:g},{vis:{t:'waage',l:[d[0],...s],r:[1000]},tip:'Mach aus 1 kg zuerst 1000 g. Dann zieh ab, was links dabei steht.',why:`1 kg = 1000 g. 1000 − ${c} = ${g}. Also ${G(g)}.`})},
+ stueck(L){const d=pick(VIEL),n=r(2,L>2?5:4),e=rs(d[3],d[4],10),s=steine(n*e);
+  return num(`${n} ${d[1]} liegen auf der Waage. Wie viel wiegt ${d[2]}?`,{u:'g',a:e},{vis:{t:'waage',l:Array(n).fill(d[0]),r:s},falle:n*e,falleT:`Das wiegen alle ${n} zusammen. Gefragt ist nur ein Stück.`,tip:`Erst alles zusammenrechnen, dann durch ${n} teilen.`,why:`Zusammen ${G(n*e)}. ${tsd(n*e)} : ${n} = ${e}. Also ${G(e)}.`})},
+ inG(L){const kg=r(1,L>2?12:L>1?8:4),g=L>1?pick([rs(5,95,5),r(101,999),r(11,99)]):rs(100,950,25),a=kg*1000+g;
+  return num(`${kg} kg ${g} g = ? g`,{u:'g',a},{tip:`${kg} kg ${kg>1?'sind':'ist'} ${tsd(kg*1000)} g. Dann noch ${g} g dazu.`,why:`${tsd(kg*1000)} + ${g} = ${tsd(a)}. Also ${G(a)}.`})},
+ ausG(L){const kg=r(1,L>2?14:7),g=L>1?pick([r(5,95),r(101,999)]):rs(100,950,25),a=kg*1000+g;
+  return num(`${G(a)} = ? kg ? g`,[{u:'kg',a:kg},{u:'g',a:g}],{ganz:1,tip:'Immer 1000 g werden 1 kg. Wie viele Tausender stecken drin?',why:`${tsd(kg*1000)} g sind ${kg} kg. Übrig bleiben ${g} g.`})},
+ zuKilo(L){const g=L>1?rs(105,945,5):rs(100,900,50);
+  return num(`${G(g)} + ? g = 1 kg`,{u:'g',a:1000-g},{tip:'1 kg sind 1000 g. Wie viel fehlt bis 1000?',why:`1000 − ${g} = ${1000-g}. Es fehlen ${G(1000-g)}.`})},
+ varKilo(L){const kg=r(1,L>1?9:4),g=pick([rs(20,90,5),rs(100,900,50)]),a=kg*1000+g,ok=Math.random()<.45;let f=pick([g,kg*100+g]);
+  return vr(`${kg} kg ${g} g sind ${G(ok?a:f)}!`,ok,`${kg} kg = ${tsd(kg*1000)} g. Mit ${g} g dazu sind es ${G(a)}.`)},
+ feld(L){const a=L<2?r(1,9)*1000+r(101,999):pick([r(1,9)*1000+r(11,99),r(101,999),r(10,29)*1000+r(101,999),r(1,9)*1000+r(1,9),r(11,99)]);
+  return {k:'feld',q:`Stell ${Math.random()<.5?G(a):M(a)} auf der Taktiktafel auf.`,g:a,tip:'Links die Kilos, rechts die Gramm. Rechts stehen immer genau drei. Wer fehlt, wird durch eine 0 ersetzt.',why:`Links ${Math.floor(a/1000)}, rechts ${String(a%1000).padStart(3,'0')}. Also ${K(a)}.`}},
+ zuKomma(L){const a=L<2?r(1,9)*1000+r(101,999):pick([r(1,9)*1000+r(11,99),r(101,999),r(1,19)*1000+r(101,999),r(11,99)]);
+  return num(`${Math.random()<.5?G(a):M(a)} = ? kg`,{u:'kg',a:a/1000},{tip:'Das Komma ist die Mittellinie. Rechts davon stehen genau drei Ziffern.',why:`Links ${Math.floor(a/1000)} kg, rechts ${String(a%1000).padStart(3,'0')} g: ${K(a)}.`})},
+ vonKomma(L){const a=L<2?r(1,9)*1000+r(101,999):pick([r(1,9)*1000+r(11,99),r(101,999),r(1,9)*1000+r(1,9)*100,r(1,9)*1000+rs(10,90,10)]),k=L>1&&Math.random()<.6;
+  return num(`${k?Kk(a):K(a)} = ? g`,{u:'g',a},{tip:k&&a%10===0?'Füll hinter dem Komma mit Nullen auf, bis dort drei Ziffern stehen.':'Links vom Komma sind Kilos. Jedes Kilo hat 1000 g.',why:`${K(a)}: ${M(a)}, also ${G(a)}.`})},
+ wahlKomma(L){const kg=r(1,9),g=L<2?r(101,999):pick([r(11,98),r(2,9)]),a=kg*1000+g;
+  const f=g<100?[kg+','+(g<10?g:g),kg+','+(g<10?'0'+g:'00'+String(g)[0]),`${kg}${String(g).padStart(2,'0')[0]},${g%10}`]:[`0,${kg}${String(g).slice(0,2)}`,`${Math.floor(a/100)},${String(a%100).padStart(2,'0')}`,`${tsd(a)},0`];
+  const z=x=>Number(x.replace(/\u202f/g,'').replace(',','.')),o=[K(a)];
+  for(const x of f)if(!o.some(y=>Math.abs(z(y.replace(' kg',''))-z(x))<1e-9))o.push(x+' kg');
+  return {k:'mc',q:`Welche Kommazahl passt zu ${M(a)}?`,o,a:0,why:`Rechts vom Komma stehen drei Ziffern: ${String(g).padStart(3,'0')}. Also ${K(a)}.`}},
+ beides(L){const a=r(1,3)*1000+pick([74,203,925,540,700,r(3,99),r(101,999)]),s=steine(a);
+  return num('Wie schwer sind alle Gewichtssteine zusammen?',[{u:'g',a},{u:'kg',a:a/1000}],{vis:{t:'steine',s},tip:'Oben alles in Gramm, auch die Kilos. Unten dieselbe Zahl mit Komma.',why:`Zusammen ${G(a)}. Das ist dasselbe wie ${K(a)}.`})},
+ trio(L,br){const a=br?pick([250,500,750,1500,1250]):L>1?pick([r(1,9)*1000+r(11,99),r(101,999)]):r(1,9)*1000+r(101,999);
+  const form=x=>br?[G(x),BR[x]||M(x),Kk(x)]:x<1000?[G(x),K(x),`0 kg ${x} g`]:[G(x),K(x),M(x)];
+  let fl=br?mix([250,500,750,1500,1250].filter(x=>x!==a)).slice(0,3).map(x=>pick(form(x))):[pick(form(a*10>30000?a+100:a*10)),pick(form(a+(a%1000>900?-90:90))),pick(form(a%1000<100?a+(a%1000)*9:a+(a>=2000?-1000:1000)))];
+  const c=mix([...form(a).map(t=>({t,g:a,ok:1})),...fl.map(t=>({t,ok:0}))]);
+  return {k:'trio',q:'Drei Trikots sind gleich schwer. Tippe sie an.',c,tip:'Zieh allen das Gramm-Trikot an: Wie viel Gramm hat jedes?',why:`Alle drei sind ${G(a)}: ${form(a).join(' = ')}.`}},
+ brInG(L){const a=+pick(L<2?[250,500,500,250]:L<3?[250,500,750,1500]:Object.keys(BR));
+  return num(`${BR[a]} = ? g`,{u:'g',a},{vis:{t:'balken',g:a},tip:'Eine Halbzeit sind 500 g. Ein Viertel ist die halbe Halbzeit: 250 g.',why:`${BR[a]} = ${G(a)}.`})},
+ gInBr(L){const p=(L<2?[250,500,750]:[250,500,750,1250,1500]),a=pick(p),o=mix(p.filter(x=>x!==a)).slice(0,L<2?2:3);
+  return {k:'mc',q:`${G(a)} ist dasselbe wie …`,o:[BR[a],...o.map(x=>BR[x])],a:0,why:`${BR[a]} = ${G(a)}. Merke: ½ kg = 500 g und ¼ kg = 250 g.`}},
+ varBr(L){const [t,g]=pick([['½ kg',500],['¼ kg',250],['¾ kg',750],['1½ kg',1500]]),f={500:[250,200,50],250:[400,200,25,500],750:[340,570,700],1500:[1200,1050,1005]}[g],ok=Math.random()<.45;
+  return vr(`${t} sind ${G(ok?g:pick(f))}!`,ok,`${t} = ${G(g)}. Ein Kilo hat zwei Halbzeiten mit je 500 g.`)},
+ brRest(L){const b=pick([500,250,750]),x=rs(50,b-50,L>1?10:50);
+  return num(`In der Tüte sind ${BR[b]} Nüsse. Hantel futtert ${x} g. Wie viel bleibt übrig?`,{u:'g',a:b-x},{tip:`Mach zuerst Gramm daraus: ${BR[b]} = ${b} g.`,why:`${BR[b]} = ${b} g. ${b} − ${x} = ${b-x}. Übrig sind ${G(b-x)}.`})},
+ cmp(L){let a,b,A,B;const br=()=>{const x=+pick(L<2?[250,500]:[250,500,750]);return[BR[x],x]},z=Math.random();
+  if(L<2||z<.35){[A,a]=br();b=pick([a,a+50,a-50,a+100,a<500?450:250,200,300,600,800,950]);B=G(b)}
+  else if(z<.55){[A,a]=br();b=pick([250,500,750,1000]);B=BR[b]||'1 kg'}
+  else if(z<.75){a=1000*r(1,3);A=M(a);b=pick([a,a-250,a+50,a/10,a-10]);B=G(b)}
+  else{a=pick([500,250,1500,2050,3070,1200,750]);A=Kk(a);b=pick([a,a+50,a-45,a>1000?a-1000+20:a-50,Math.round(a*1.1)]);B=pick([G(b),M(b)])}
+  if(Math.random()<.5)[a,b,A,B]=[b,a,B,A];
+  return {k:'cmp',q:'Größer, kleiner oder gleich?',A,B,a:a<b?'<':a>b?'>':'=',ga:a,gb:b,why:`Im Gramm-Trikot: ${G(a)} ${a<b?'<':a>b?'>':'='} ${G(b)}.`+(a!==b?' Der offene Schnabel frisst das Schwerere.':'')}},
+ schwer(L){const p=[[250,'¼ kg'],[500,'½ kg'],[750,'¾ kg'],[450,'450 g'],[300,'300 g'],[600,'600 g'],[200,'200 g'],[800,'800 g'],[1000,'1 kg'],[950,'950 g'],...(L>1?[[1500,'1,5 kg'],[1250,'1¼ kg'],[1080,'1,08 kg'],[1200,G(1200)],[400,'0,4 kg'],[50,'0,05 kg']]:[])];
+  const w=mix(p).slice(0,L>1?4:3),am=Math.random()<.5,s=w.slice().sort((x,y)=>am?y[0]-x[0]:x[0]-y[0]);
+  return {k:'mc',q:am?'Was ist am schwersten?':'Was ist am leichtesten?',o:s.map(x=>x[1]),a:0,why:`In Gramm: ${s.map(x=>x[1].endsWith(' g')?x[1]:x[1]+' = '+G(x[0])).join(' · ')}.`}},
+ varCmp(L){const [t,g]=pick([['½ kg',500],['¼ kg',250],['1 kg',1000]]),b=pick([g-50,g+50,g+100,g>250?g-250:g-100]),mehr=Math.random()<.5;
+  return vr(`${t} ist ${mehr?'schwerer':'leichter'} als ${G(b)}!`,mehr===(g>b),`${t} = ${G(g)}. Das ist ${g>b?'mehr':'weniger'} als ${G(b)}.`)},
+ ord(L){const p=[[250,'¼ kg'],[500,'½ kg'],[1000,'1 kg'],[1500,'1½ kg'],[750,'¾ kg'],...[150,200,300,350,450,550,600,850,900,1200].map(x=>[x,G(x)]),...(L>1?[[400,'0,4 kg'],[1050,'1,05 kg'],[1300,'1 kg 300 g'],[80,'0,08 kg'],[1700,'1,7 kg']]:[])];
+  let w;do{w=mix(p).slice(0,L<2?4:5)}while(w.filter(x=>!x[1].endsWith(' g')||x[1].includes('kg')).length<2);
+  if(L>2&&Math.random()<.4)w[0]=[1500000,'1500 kg'];
+  const s=w.slice().sort((x,y)=>x[0]-y[0]);
+  return {k:'ord',q:'Stell das Team auf. Beginne mit dem leichtesten Gewicht.',c:mix(w).map(x=>({t:x[1],g:x[0]})),tip:'Jetzt haben alle das Gramm-Trikot an. Schau auf die kleinen Zahlen.',why:s.map(x=>x[1]).join(' < ')+'.'}},
+ pack(L){const a=L<2?pick([100,150,250,350,500,600,750,120,170]):L<3?pick([125,175,245,538,642,895,r(101,999)]):pick([1135,1075,r(1001,1999)]),m=steine(a).length,min=L>1;
+  return {k:'pack',q:min?`Pack genau ${G(a)}. Nimm möglichst wenig Gewichtssteine.`:`Pack genau ${G(a)} auf die Waage.`,g:a,min:min?m:0,tip:'Nimm zuerst den größten Stein, der noch passt. Dann den nächsten.',why:`${plus(steine(a))} = ${tsd(a)}.`}},
+ zu100(L){const g=L<2?rs(10,90,5):r(11,94);return num(`${g} kg + ? kg = 100 kg`,{u:'kg',a:100-g},{tip:'Geh erst zum nächsten Zehner, dann bis 100.',why:`100 − ${g} = ${100-g}. Es fehlen ${100-g} kg.`})},
+ zu10(L){const a=r(1,8)*1000+rs(100,900,L>2?50:100),b=10000-a;
+  return num(`${M(a)} + ? = 10 kg`,[{u:'kg',a:Math.floor(b/1000)},{u:'g',a:b%1000}],{ganz:1,tip:'Geh erst mit den Gramm zum nächsten vollen Kilo. Dann weiter bis 10 kg.',why:`${a%1000} g + ${b%1000} g = 1 kg. Dann sind es ${Math.floor(a/1000)+1} kg, und bis 10 kg fehlen noch ${Math.floor(b/1000)} kg.`})},
+ plus3(L){const kg=Math.random()<.4,f=kg?[r(11,45),r(10,35),r(10,20)]:[rs(150,450,10),rs(100,350,10),rs(30,150,L>1?5:10)],u=kg?'kg':'g',a=summe(f);
+  return num(`${f.map(x=>x+' '+u).join(' + ')} = ?`,{u,a},{tip:'Rechne erst zwei zusammen, die gut passen. Dann die dritte Zahl.',why:`${f.join(' + ')} = ${tsd(a)}. Also ${tsd(a)} ${u}.`})},
+ minus(L){const a=rs(250,900,10),b=L>1?rs(105,a-15,5):rs(100,a-20,10);return num(`${a} kg − ${b} kg = ?`,{u:'kg',a:a-b},{tip:'Zieh erst die Hunderter ab, dann den Rest.',why:`${a} − ${b} = ${a-b}. Also ${a-b} kg.`})}
+};
+
+/* Textaufgaben */
+const X={
+ netz(){const n=r(3,6),w=rs(410,450,10),m=pick([100,150,200]),a=n*w+m;return num(`Im Ballnetz sind ${n} Bälle. Jeder Ball wiegt ${w} g. Das leere Netz wiegt ${m} g. Wie viel wiegt alles zusammen?`,{u:'g',a},{tip:'Erst alle Bälle, dann das Netz dazu.',falle:n*w,falleT:'Die Bälle stimmen. Das Netz fehlt noch!',why:`${n} · ${w} = ${tsd(n*w)}. Plus ${m} = ${tsd(a)}. Also ${G(a)}.`})},
+ allein(){const h=r(1,2)*1000+rs(100,900,50),b=rs(410,450,10);return num(`Hantel steht mit einem Ball auf der Waage. Sie zeigt ${M(h+b)}. Der Ball wiegt ${b} g. Wie viel wiegt Hantel ohne Ball?`,{u:'g',a:h},{tip:'Mach aus allem Gramm. Dann zieh den Ball ab.',why:`${tsd(h+b)} − ${b} = ${tsd(h)}. Hantel wiegt ${G(h)}.`})},
+ rest(){return T.brRest(2)},
+ lauf(){const s=rs(600,1200,100),d=pick([100,150,200,250]),n=pick([['Mittwoch',2],['Donnerstag',3],['Freitag',4]]),a=s+n[1]*d;return num(`Trainer Flo läuft am Montag ${tsd(s)} m. Jeden Tag läuft er ${d} m mehr als am Vortag. Wie weit läuft er am ${n[0]}?`,{u:'m',a},{tip:`Mach eine kleine Tabelle: Montag ${tsd(s)} m, Dienstag ${tsd(s+d)} m …`,why:`Es kommen ${n[1]}-mal ${d} m dazu: ${Array.from({length:n[1]+1},(_,i)=>tsd(s+i*d)).join(' → ')}. Also ${tsd(a)} m.`})},
+ tuete(){const p=pick([60,70,80,90]),n=mix([2,3,4,5,6,7]).slice(0,3).sort();return num(`Eine Tüte Sammelbilder kostet ${p} ct. Was kosten mehrere Tüten?`,n.map(x=>({l:`${x} Tüten`,u:'€',a:x*p/100})),{tip:`Rechne in Cent: 2 Tüten sind 2 · ${p} = ${2*p} ct, also ${EUR(2*p)}.`,why:n.map(x=>`${x} · ${p} ct = ${EUR(x*p)}`).join(', ')+'.'})},
+ kuchen(){const a=r(4,6),b=r(4,6),k=r(4,Math.min(9,Math.floor((a*b-2)/2)));return num(`Der Vereinskuchen hat ${a} Reihen mit je ${b} Stücken. ${k} Kinder essen je 2 Stücke. Wie viele Stücke bleiben übrig?`,{u:'Stück',a:a*b-2*k},{tip:'Mal dir den Kuchen als Kästchen auf und streiche weg, was gegessen ist.',why:`${a} · ${b} = ${a*b} Stücke. ${k} · 2 = ${2*k} gegessen. Übrig: ${a*b-2*k}.`})},
+ flasche(){const n=r(2,6),w=pick([250,500,750]);return num(`${n} gleiche Trinkflaschen wiegen zusammen ${Kk(n*w)}. Wie viel Gramm wiegt eine Flasche?`,{u:'g',a:w},{tip:`Erst in Gramm: ${Kk(n*w)} = ${G(n*w)}. Dann durch ${n}.`,falle:n*w,falleT:'Das sind alle Flaschen zusammen. Gefragt ist nur eine.',why:`${tsd(n*w)} : ${n} = ${w}. Eine Flasche wiegt ${G(w)}.`})},
+ reise(){const a=rs(60,240,10),c=rs(80,320,10),t=3*a+c;return num(`Der Mannschaftsbus fährt in drei Tagen ${t} km. Am ersten Tag sind es ${a} km. Am zweiten Tag fährt er doppelt so weit wie am ersten. Wie viel fährt er am dritten Tag?`,{u:'km',a:c},{tip:`Mal einen Strich mit drei Teilen: ${a} km, ${2*a} km und den Rest.`,falle:t-2*a,falleT:'Fast! Du musst beide Tage abziehen, nicht nur den zweiten.',why:`${a} + ${2*a} = ${3*a}. ${t} − ${3*a} = ${c}. Also ${c} km.`})},
+ koffer(){const f=[r(15,35),r(12,30),r(10,25)],s=summe(f);return num(`In den Kofferraum dürfen höchstens 100 kg. Drin sind schon ${f[0]} kg, ${f[1]} kg und ${f[2]} kg. Wie viel darf noch dazu?`,{u:'kg',a:100-s},{tip:'Erst alles zusammenrechnen, was schon drin ist. Dann bis 100 ergänzen.',falle:s,falleT:'So viel ist schon drin. Gefragt ist, was noch dazu darf.',why:`${f.join(' + ')} = ${s}. 100 − ${s} = ${100-s}. Also ${100-s} kg.`})},
+ trikots(){const n=pick([10,11,12]),w=pick([150,200]),t=pick([500,650,800,850]),a=n*w+t;return num(`${n} Trikots wiegen je ${w} g. Die Tasche dazu wiegt ${t} g. Wie viel Kilogramm sind das zusammen?`,{u:'kg',a:a/1000},{tip:'Rechne zuerst in Gramm. Am Ende kommt das Komma als Mittellinie hinein.',why:`${n} · ${w} = ${tsd(n*w)}. Plus ${t} = ${tsd(a)}. Das sind ${K(a)}.`})},
+ raeder(){const n=r(8,12),c=r(2,n-2);return num(`Am Stadion stehen ${n} Fahrzeuge: Autos und Fahrräder. Zusammen haben sie ${4*c+2*(n-c)} Räder. Wie viele sind es jeweils?`,[{l:'Autos',u:'',a:c},{l:'Fahrräder',u:'',a:n-c}],{tip:`Probier mit einer Tabelle: 1 Auto und ${n-1} Fahrräder haben ${4+2*(n-1)} Räder. Jedes Auto mehr bringt 2 Räder dazu.`,why:`${c} Autos haben ${4*c} Räder, ${n-c} Fahrräder haben ${2*(n-c)} Räder. Zusammen ${4*c+2*(n-c)}.`})},
+ apfel(){const n=r(2,5),w=rs(120,200,10),m=n+r(1,3);return num(`${n} gleich schwere Äpfel wiegen zusammen ${G(n*w)}. Wie viel wiegen ${m} solche Äpfel?`,{u:'g',a:m*w},{tip:'Rechne zuerst aus, wie viel ein Apfel wiegt.',falle:w,falleT:`So viel wiegt ein Apfel. Jetzt noch mal ${m}!`,why:`${n*w} : ${n} = ${w}. ${m} · ${w} = ${tsd(m*w)}. Also ${G(m*w)}.`})},
+ treff(){const a=pick([15,20,25]),b=pick([20,30,35]),h=r(2,4);return num(`Zwei Fans wohnen ${(a+b)*h} km auseinander und radeln sich entgegen. Einer schafft ${a} km in der Stunde, der andere ${b} km. Nach wie vielen Stunden treffen sie sich?`,{u:'Stunden',a:h},{tip:`Zusammen schaffen sie in einer Stunde ${a} + ${b} = ${a+b} km.`,why:`${a} + ${b} = ${a+b} km pro Stunde. ${(a+b)*h} : ${a+b} = ${h}. Also nach ${h} Stunden.`})}
+};
+const TXT=[['netz','allein','rest','lauf','tuete','kuchen'],['netz','flasche','reise','koffer','trikots','lauf','tuete'],['flasche','reise','trikots','raeder','apfel','treff','koffer']];
+const PLAN={
+ waage:[['summe','summe','gegen','gegen'],['summe','gegen','gegen','stueck'],['gegen','stueck','stueck','summe']],
+ kilo:[['inG','inG','knapp','zuKilo','varKilo','schwerS'],['inG','ausG','knapp','zuKilo','varKilo','schwerS'],['inG','ausG','knapp','varKilo','schwerS','zuKilo']],
+ komma:[['feld','feld','zuKomma','vonKomma','wahlKomma'],['feld','zuKomma','vonKomma','wahlKomma','trio','beides'],['feld','zuKomma','vonKomma','trio','beides','wahlKomma']],
+ halb:[['brInG','gInBr','varBr','brRest','trioBr'],['brInG','gInBr','varBr','brRest','trioBr'],['brInG','gInBr','varBr','brRest','trioBr']],
+ duell:[['cmp','cmp','schwer','varCmp'],['cmp','cmp','schwer','varCmp'],['cmp','cmp','cmp','schwer','varCmp']],
+ ordnung:[['ord','ord','schwer'],['ord','ord','schwer','cmp'],['ord','ord','schwer','cmp']],
+ tasche:[['pack','pack','plus3','zu100','minus','zuKilo'],['pack','pack','zu10','zu100','plus3','minus'],['pack','pack','zu10','zu10','minus','plus3']]
+};
+const FINALE=['kilo','komma','halb','duell','ordnung','tasche','bus','waage'];
+function eine(st,L,vor){
+ if(st==='bus'){const l=TXT[L-1].filter(x=>x!==vor);const k=pick(l);return{...X[k](),st,art:k}}
+ const l=PLAN[st][L-1],l2=l.filter(x=>x!==vor),k=pick(l2.length?l2:l);
+ const t=k==='schwerS'?T.summe(L,1):k==='trioBr'?T.trio(L,1):T[k](L);
+ return{...t,st,art:k};
+}
+function runde(st,n,lvl){
+ const o=[],hat=new Set();let vor='';
+ for(let i=0,s=0;o.length<n&&s<900;s++){
+  const q=st==='finale'?FINALE[i%FINALE.length]:st,t=eine(q,lvl[q]||1,vor),id=t.q+(t.A||'')+(t.B||'')+JSON.stringify(t.c||t.vis||'');
+  if(hat.has(id)&&s<600)continue;
+  hat.add(id);vor=t.art;o.push(t);i++;
+ }
+ return o;
+}
+</script>
+<script>
+/* ===== WELT ===== */
+const KEY='louis-kilo-kicker-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BT={'½':[1,2],'¼':[1,4],'¾':[3,4]};
+const tx=s=>esc(s).replace(/\d*[½¼¾] kg/g,m=>`<span class="nw">${m}</span>`).replace(/[½¼¾]/g,c=>`<span class="fr"><i>${BT[c][0]}</i><b>${BT[c][1]}</b></span>`).replace(/(\d|<\/span>) (kg|g|ct|km|m|€)(?![a-zäöü])/g,'$1&nbsp;$2');
+const FARBEN={rot:'#d4262c',blau:'#1f56c4',gruen:'#12803f',gelb:'#f5c518',schwarz:'#1d1f24',weiss:'#f7f7f2',orange:'#f07a13',lila:'#6d3bbd',tuerkis:'#0b8f95',pink:'#e0468f'};
+const MUSTER={uni:'Einfarbig',streifen:'Streifen',ringel:'Ringel',halb:'Halb und halb',schaerpe:'Schärpe'};
+const NAMEN=['SV Donnerschuss','Blitz-Kicker','FC Kilopower','Tornado-Elf'];
+const STN=[
+ {id:'waage',n:'Wiegen vor dem Spiel',s:'Waagen lesen',g:'FC Faultier',e:'🦥',m:['Beide Seiten der Waage sind gleich schwer.','Rechne zuerst alle Gewichtssteine auf einer Seite zusammen.','Steht ein Stein beim Gegenstand? Dann zieh ihn ab.','Sind es mehrere gleiche? Dann teile durch die Anzahl.'],b:'🍎 + 50 g = 200 g → 🍎 = 150 g',f:['⚽','Ein richtiger Spielball wiegt zwischen 410 g und 450 g. So steht es in den Fußballregeln.']},
+ {id:'kilo',n:'Der Kilo-Wechsel',s:'1 kg = 1000 g',w:1,g:'Elefanten-Elf',e:'🐘',m:['1 kg hat 1000 g.','Vor dem Rechnen wechselst du: Kilo raus, 1000 Gramm rein.','Lass nie ein Kilo auf der Bank sitzen!'],b:'2 kg 300 g → 2000 g + 300 g = 2300 g',f:['💧','Ein Liter Wasser wiegt ungefähr 1 kg. Eine volle Ein-Liter-Flasche ist also dein Kilo zum Merken.']},
+ {id:'komma',n:'Komma ist Mittellinie',s:'Kommazahlen',w:1,g:'SV Krake',e:'🐙',m:['Das Komma ist die Mittellinie.','Links spielen die Kilos, rechts die Gramm.','Rechts stehen immer genau drei Spieler.','Fehlt einer, wechselst du eine 0 ein.'],b:'3 kg 74 g → 3,074 kg',f:['🏆','Der Champions-League-Pokal wiegt 7,5 kg. Links 7 Kilos, rechts 500 Gramm.']},
+ {id:'halb',n:'Halbzeit und Viertel',s:'½ kg und ¼ kg',w:1,g:'TSV Giraffe',e:'🦒',m:['Ein Kilo hat zwei Halbzeiten. Jede hat 500 g.','½ kg = 500 g','Ein Viertel ist die halbe Halbzeit: ¼ kg = 250 g','Drei Viertel sind 500 g + 250 g = 750 g'],b:'½ kg = 500 g und ¼ kg = 250 g',f:['🧈','Ein normales Stück Butter wiegt 250 g. Das ist genau ¼ kg.']},
+ {id:'duell',n:'Zweikampf',s:'Größer, kleiner, gleich',w:1,g:'Dino-Dribbler',e:'🦖',m:['Erst ziehen beide das Gramm-Trikot an.','Dann vergleichst du nur noch die Zahlen.','Der offene Schnabel frisst das Schwerere.'],b:'450 g und ½ kg → 450 g < 500 g',f:['🥇','Die Meisterschale der Bundesliga wiegt 8,5 kg. Damit ist sie 1 kg schwerer als der Champions-League-Pokal.']},
+ {id:'ordnung',n:'Die Aufstellung',s:'Gewichte ordnen',w:1,g:'FC Pinguin',e:'🐧',m:['Alle bekommen das Gramm-Trikot.','Dann stellst du auf: das leichteste zuerst.','Pass auf die Einheit auf: g oder kg?'],b:'¼ kg < 300 g < ½ kg < 1 kg',f:['🎈','Für jüngere Kinder gibt es leichtere Fußbälle mit 290 g oder 350 g. So tut der Kopfball weniger weh.']},
+ {id:'tasche',n:'Tasche packen',s:'Rechnen und ergänzen',g:'VfB Waschbär',e:'🦝',m:['Nimm zuerst den größten Stein, der noch passt.','Beim Ergänzen gehst du erst zum nächsten vollen Kilo.','Schau, was am Ende stehen soll: g oder kg.'],b:'125 g = 100 g + 20 g + 5 g',f:['📎','Eine kleine Büroklammer wiegt ungefähr 1 g. Für 1 kg bräuchtest du etwa 1000 Stück.']},
+ {id:'bus',n:'Köpfchen-Kicker',s:'Textaufgaben',g:'SC Nilpferd',e:'🦛',m:['Lies in Ruhe: Was ist gefragt?','Mach eine kleine Skizze oder Tabelle auf Papier.','Rechne Schritt für Schritt.','Passt deine Antwort zur Frage?'],b:'3 Bälle · 420 g = 1260 g',f:['🚗','1000 kg nennt man eine Tonne. Viele Autos wiegen mehr als das!']},
+ {id:'finale',n:'Pokalfinale',s:'Generalprobe: alles gemischt',g:'Roboter United',e:'🤖',m:['Heute kommt alles gemischt dran.','Schau zuerst: g oder kg?','Im Zweifel hilft immer das Gramm-Trikot.'],b:'Erst Gramm-Trikot, dann rechnen',f:['🧠','Dein stärkster Trick heißt Gramm-Trikot: Erst alles in Gramm, dann rechnen. Der klappt auch in der Arbeit.']}
+];
+const ST=Object.fromEntries(STN.map(s=>[s.id,s]));
+const EXTRA={id:'extra',n:'Extra-Training',s:'Deine kniffligen Aufgaben',g:'Schattenteam',e:'🥷'};
+const LIGA=['','Kreisliga','Landesliga','Profiliga'];
+const LOB=['Tooor im Kopf!','Sauberer Pass!','Genau hingeschaut!','Weltklasse gerechnet!','Der saß!','Stark kombiniert!','Doppelpass mit der Mathe!','Eiskalt gelöst!','Super gedribbelt!'];
+const TROST=['Fast!','Knapp am Pfosten!','Guter Versuch!','Nur Latte!'];
+const WITZE=['Ich habe ¼ kg Nüsse in der linken Backe. Und ¼ kg in der rechten. Zusammen ½ kg Notvorrat!','Früher war ich Stürmer. Dann hat jemand einen Snack ins Tor gelegt.','Ein Ball wiegt so viel wie 4 Nussriegel. Woher ich das weiß? Kein Kommentar.','Die Waage zeigt 1000 g mehr als gestern. Oh. Ich halte noch die Wasserflasche.','Wenn das Komma die Mittellinie ist … wo ist dann der Kiosk?','Ich mache keine Pause. Ich lade meine Backen auf.','Der Schiri fragt: Kopf oder Zahl? Ich sage: Keks!'];
+const JUBEL=['Mach 8 Hampelmänner!','Lauf auf der Stelle wie beim Sprint!','Zeig deinen besten Torjubel!','Balanciere auf einem Bein, dann auf dem anderen!','Mach 6 Kniebeugen wie ein Torwart!'];
+/* Waren: c = Bereich, p = Preis, lock = erspielt */
+const W=[
+ ['s-fahne','stadion','🚩','Eckfahnen',20],['s-wurst','stadion','🌭','Würstchenbude',25],['s-rasen','stadion','🌱','Profi-Rasen',30],['s-bank','stadion','🪑','Trainerbank',30],['s-trib1','stadion','🎟️','Kleine Tribüne',40],['s-tafel','stadion','📟','Anzeigetafel',55],['s-licht','stadion','💡','Flutlicht',70],['s-trib2','stadion','🏟️','Große Tribüne',110],['s-bus','stadion','🚌','Mannschaftsbus',120],['s-dach','stadion','⛱️','Tribünendach',140],['s-statue','stadion','🗿','Hantel-Statue',170],['s-feuer','stadion','🎆','Feuerwerk',200],
+ ['k1','kader','🐔','Berta Huhn',30,0,'Abwehr · 2 kg 500 g. Legt Bälle und manchmal Eier.'],['k2','kader','🐸','Fritz Frosch',35,0,'Mittelfeld · 0,1 kg. Springt höher als die Latte.'],['k3','kader','🦔','Igor Igel',45,0,'Abwehr · 1 kg. Kopfbälle nur mit Ersatzball.'],['k4','kader','🐢','Tempo-Toni',50,0,'Sturm · 3,2 kg. Startet heute, trifft morgen.'],['k5','kader','🦊','Fiona Fuchs',65,0,'Mittelfeld · 6 kg. Trickst sogar die Eckfahne aus.'],['k6','kader','🐷','Schorsch Schwein',75,0,'Abwehr · 90 kg. Liebt nassen Rasen.'],['k7','kader','🦘','Kiki Känguru',90,0,'Sturm · 35 kg. Hat den Ball schon in der Tasche.'],['k8','kader','🦍','Goran Gorilla',110,0,'Abwehr · 160 kg. Trommelt beim Einlauf.'],['k9','kader','🐋','Willi Wal',140,0,'Mauer · 30 000 kg. An ihm kommt keiner vorbei.'],['k10','kader','🦄','Glitzer-Uwe',180,0,'Spielmacher · ½ kg Glitzer. Schießt Regenbögen.'],
+ ['h-kappe','kopf','🧢','Kappe',20],['h-band','kopf','🎽','Stirnband',20],['h-bommel','kopf','🎩','Zylinder',30],['h-koch','kopf','👨‍🍳','Kochmütze',45],['h-wiki','kopf','🪖','Wikingerhelm',70],['h-krone','kopf','👑','Krone',130],
+ ['a-sonne','augen','🕶️','Sonnenbrille',30],['a-stern','augen','⭐','Sternbrille',50],['a-var','augen','📺','Videobeweis-Brille',0,'var'],
+ ['n-schal','hals','🧣','Fanschal',25],['n-fliege','hals','🎀','Fliege',20],['n-medaille','hals','🏅','Medaille',45],['n-gold','hals','🥇','Goldkette „½ kg“',0,'halb'],
+ ['d-banane','hand','🍌','Notfall-Banane',20],['d-nuss','hand','🥜','Riesennuss',25],['d-mega','hand','📣','Megafon',45],['d-pokal','hand','🏆','Pokal',0,'finale'],
+ ['b-std','ball','⚽','Fußball',0],['b-melone','ball','🍉','Melone',25],['b-donut','ball','🍩','Donut',30],['b-pizza','ball','🍕','Pizza',35],['b-basket','ball','🏀','Falscher Ball',40],['b-disco','ball','🪩','Discokugel',60],['b-erde','ball','🌍','Weltkugel',80],['b-komet','ball','☄️','Komet',0,'tage'],['b-diamant','ball','💎','Diamant',0,'album']
+].map(([id,c,e,n,p,lock,txt])=>({id,c,e,n,p,lock,txt}));
+const WI=Object.fromEntries(W.map(w=>[w.id,w]));
+const LOCK={var:['20 Videobeweise richtig',s=>[Math.min(s.varOk,20),20]],halb:['3 Sterne bei „Halbzeit und Viertel“',s=>[s.stars.halb||0,3]],finale:['3 Sterne im Pokalfinale',s=>[s.stars.finale||0,3]],tage:['An 5 Tagen hintereinander gespielt',s=>[Math.min(s.best,5),5]],album:['Alle 9 Karten im Album',s=>[s.cards.length,9]]};
+
+/* ===== SPIELSTAND ===== */
+const fresh=()=>({club:null,coins:0,stars:{},lvl:{},pkt:{},rounds:0,stat:{},mist:[],own:['b-std'],wear:{},ball:'b-std',cards:[],day:'',dayN:0,tage:0,best:0,varOk:0,goals:0,tw:5,ecke:0,gk:4,gkDa:0,saves:0,saison:'',plan:{},spiele:{},sound:true,auto:false,len:12,exam:'2027-01-13'});
+let S=fresh();try{S={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const bisArbeit=()=>Math.round((new Date(S.exam+'T12:00')-new Date(iso()+'T12:00'))/864e5);
+const hell=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150};
+const club=()=>S.club||{name:'Mein Verein',c1:'blau',c2:'weiss',m:'streifen'};
+function farben(){const c=club(),r=document.documentElement.style;r.setProperty('--c1',FARBEN[c.c1]);r.setProperty('--c1i',hell(FARBEN[c.c1])?'#16241c':'#fff');r.setProperty('--c2',FARBEN[c.c2])}
+
+/* ===== TON ===== */
+let AC;const ton=(f,t=0,d=.12,typ='triangle',v=.16)=>{if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),z=AC.currentTime+t;o.type=typ;o.frequency.value=f;g.gain.setValueAtTime(v,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(AC.destination);o.start(z);o.stop(z+d)}catch(e){}};
+/* Fans: Stimmen aus Sägezahn-Tönen und Rauschen, durch Vokalfilter geschickt, mit Stadionhall. Einmal berechnet, dann nur abgespielt. */
+const FANS={};let fanAn=null;
+async function fanTon(art){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)return null;
+ const tor=art==='tor',D=tor?3.4:2.1,sr=44100,c=new OC(1,sr*D,sr),z=(a,b)=>a+Math.random()*(b-a),raus=c.createGain(),chor=c.createGain(),rausch=c.createGain();
+ // Vokal: Tor = „Jaaaa“, daneben = „Ohhh“
+ const V=tor?[[320,760,720],[2100,1250,1200],[2900,2600,2500]]:[[520,470,390],[900,830,720],[2500,2450,2400]],zt=tor?[0,.22,D]:[0,.5,D];
+ V.forEach((v,i)=>{const f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.Q.value=[4,6,7][i];g.gain.value=[1,tor?.62:.45,tor?.16:.08][i];f.frequency.setValueAtTime(v[0],0);f.frequency.linearRampToValueAtTime(v[1],zt[1]);f.frequency.linearRampToValueAtTime(v[2],zt[2]);chor.connect(f);rausch.connect(f);f.connect(g).connect(raus)});
+ for(let i=0;i<34;i++){const o=c.createOscillator(),g=c.createGain(),a=z(0,tor?.16:.2),e=D-z(.5,tor?1.3:.9),f=i%3?z(120,215):z(240,390),n=24,k=new Float32Array(n),w=z(4,6.5),p=z(0,6);
+  for(let j=0;j<n;j++){const t=j/(n-1);k[j]=f*(tor?(.86+.3*Math.min(1,t*5)-.12*t):(1.18-.5*Math.pow(t,.8)))*(1+.018*Math.sin(p+w*t*D*2))}
+  o.type='sawtooth';o.frequency.setValueCurveAtTime(k,0,D);g.gain.setValueAtTime(0,0);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(z(.03,.07),a+z(.05,.14));g.gain.setValueAtTime(z(.03,.06),Math.max(a+.3,e-.4));g.gain.linearRampToValueAtTime(0,Math.min(D,e+.3));o.connect(g).connect(chor);o.start(0);o.stop(D)}
+ const b=c.createBuffer(1,sr*D,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const t=i/sr;d[i]=(Math.random()*2-1)*Math.min(1,t/.12)*Math.max(0,1-Math.pow(t/D,2))*(1+.35*Math.sin(t*17+2*Math.sin(t*5)))}
+ const s=c.createBufferSource();s.buffer=b;rausch.gain.value=tor?.22:.12;s.connect(rausch);s.start();
+ if(tor){const kl=c.createBuffer(1,sr*D,sr),q=kl.getChannelData(0);for(let i=0;i<230;i++){const n0=Math.floor(sr*z(.45,D-.35)),v=z(.05,.2);for(let j=0;j<700&&n0+j<q.length;j++)q[n0+j]+=(Math.random()*2-1)*v*Math.exp(-j/130)}const k=c.createBufferSource(),f=c.createBiquadFilter();k.buffer=kl;f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;k.connect(f).connect(raus);k.start();
+  for(let i=0;i<3;i++){const o=c.createOscillator(),g=c.createGain(),t=z(.4,1.9),f0=z(1900,2500);o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.35,t+.16);o.frequency.linearRampToValueAtTime(f0*.95,t+.42);g.gain.setValueAtTime(0,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.04);g.gain.linearRampToValueAtTime(0,t+.44);o.connect(g).connect(raus);o.start(t);o.stop(t+.46)}}
+ const h=c.createBuffer(1,sr*.9,sr),hd=h.getChannelData(0);for(let i=0;i<hd.length;i++)hd[i]=(Math.random()*2-1)*Math.pow(1-i/hd.length,3);const co=c.createConvolver(),hg=c.createGain();co.buffer=h;hg.gain.value=.5;const tp=c.createBiquadFilter();tp.type='lowpass';tp.frequency.value=4200;raus.connect(co).connect(hg).connect(tp);raus.connect(tp);tp.connect(c.destination);
+ const f=await new Promise((ok,no)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();if(p&&p.then)p.then(ok,no)}),x=f.getChannelData(0);let m=0;for(const v of x)m=Math.max(m,Math.abs(v));const n=sr*.35;for(let i=0;i<x.length;i++)x[i]*=.9/(m||1)*Math.min(1,(x.length-i)/n);return f}
+const fansLaden=()=>{for(const a of['tor','ohh'])if(!FANS[a])FANS[a]=fanTon(a).catch(()=>null)};
+async function fansRufen(a){if(!S.sound)return;fansLaden();const m=R,b=await FANS[a];if(!b||!S.sound||R!==m)return;try{ton(1,0,.01);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=a==='tor'?.6:.5;s.connect(g).connect(AC.destination);s.start();fanAn={s,g}}catch(e){}}
+function fansStill(){if(!fanAn)return;try{const t=AC.currentTime;fanAn.g.gain.setValueAtTime(fanAn.g.gain.value,t);fanAn.g.gain.linearRampToValueAtTime(0,t+.35);fanAn.s.stop(t+.4)}catch(e){}fanAn=null}
+const SND={ok(){ton(660);ton(880,.09)},hm(){ton(300,0,.18,'sine');ton(240,.12,.2,'sine')},tipp(){ton(520,0,.05,'sine',.07)},pfiff(){ton(2300,0,.16,'square',.05);ton(2350,.2,.3,'square',.05)},kick(){ton(110,0,.12,'sine',.4)},tor(){[523,659,784,1047].forEach((f,i)=>ton(f,i*.09,.2))},geld(){ton(1050,0,.07);ton(1400,.07,.15)}};
+const sprech=s=>s.replace(/[„“]/g,'').replace(/[\u202f\u00a0]/g,'').replace(/(\d+),(\d+)/g,(m,a,b)=>a+' Komma '+b.split('').join(' ')).replace(/(\d+)½ kg/g,'$1einhalb Kilogramm').replace(/1einhalb/g,'eineinhalb').replace(/2einhalb/g,'zweieinhalb').replace(/(\d+)¼ kg/g,'$1 ein viertel Kilogramm').replace(/½ kg/g,'ein halbes Kilogramm').replace(/¼ kg/g,'ein viertel Kilogramm').replace(/¾ kg/g,'drei viertel Kilogramm').replace(/ kg\b/g,' Kilogramm').replace(/ g\b/g,' Gramm').replace(/ ct\b/g,' Cent').replace(/ km\b/g,' Kilometer').replace(/ m\b/g,' Meter').replace(/\? (Kilogramm|Gramm)/g,'wie viel $1').replace(/ = /g,' gleich ').replace(/ [−-] /g,' minus ').replace(/ · /g,' mal ').replace(/ : /g,' geteilt durch ').replace(/ < /g,' kleiner als ').replace(/ > /g,' größer als ').replace(/→/g,', ');
+function stimme(){const w=v=>(/siri|premium|enhanced|erweitert/i.test(v.name)?4:0)+(/anna|helena|petra|google/i.test(v.name)?3:0)-(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bells|boing|bubbles|zarvox/i.test(v.name)?6:0);return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('de')).sort((a,b)=>w(b)-w(a))[0]}
+const sag=t=>{try{const u=new SpeechSynthesisUtterance(sprech(t)),v=stimme();u.lang='de-DE';if(v)u.voice=v;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+
+/* ===== FIGUREN ===== */
+let UID=0;const INK='#16241c';
+function stoffM(c,id){const a=FARBEN[c.c1],b=FARBEN[c.c2];return `<pattern id="${id}" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="${a}"/>${c.m==='streifen'?[8,28,48,68,88].map(x=>`<rect x="${x}" width="9" height="100" fill="${b}"/>`).join(''):c.m==='ringel'?[4,22,40,58,76,94].map(y=>`<rect y="${y}" width="100" height="8" fill="${b}"/>`).join(''):c.m==='halb'?`<rect x="50" width="50" height="100" fill="${b}"/>`:c.m==='schaerpe'?`<path d="M20 60 L34 48 L94 108 L80 120Z M20 -40 L34 -52 L94 8 L80 20Z" fill="${b}"/>`:''}</pattern>`}
+const STERN='M0 -10 L3 -3 L10 -3 L4.5 1.5 L6.5 9 L0 4.5 L-6.5 9 L-4.5 1.5 L-10 -3 L-3 -3Z';
+function hantel(o={}){const id='m'+(++UID),w=o.wear||S.wear,b=o.backe||0,c=club(),c2=FARBEN[c.c2],c1=FARBEN[c.c1],s=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,R=11+b*3.2;
+ const mund=o.mood==='froh'?`<path d="M52 63 Q60 76 68 63Z" fill="#8c2f2f" ${s}/>`:o.mood==='hm'?`<path d="M54 67 Q60 62 66 67" fill="none" ${s}/>`:`<path d="M52 62 Q56 67 60 62 Q64 67 68 62" fill="none" ${s}/><path d="M57 65h6v5h-6z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+ const kopf={'h-kappe':`<path d="M34 28 Q60 2 86 28Z" fill="${c1}" ${s}/><path d="M80 24 Q100 24 104 32 L78 30Z" fill="${c2}" ${s}/>`,'h-band':`<path d="M29 34 Q60 18 91 34 L90 26 Q60 10 31 26Z" fill="${c1}" ${s}/>`,'h-bommel':`<path d="M38 24 V-6 H82 V24Z" fill="#23262d" ${s}/><path d="M28 24 H92" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M38 14 H82" stroke="${c1}" stroke-width="7"/>`,'h-koch':`<path d="M42 24 V8 Q26 6 34 -8 Q44 -18 60 -12 Q78 -18 86 -8 Q94 6 78 8 V24Z" fill="#fff" ${s}/>`,'h-wiki':`<path d="M34 16 Q16 12 18 -8 Q26 4 40 6Z M86 16 Q104 12 102 -8 Q94 4 80 6Z" fill="#f7efd8" ${s}/><path d="M33 26 Q36 0 60 0 Q84 0 87 26Z" fill="#9aa6b0" ${s}/><path d="M33 26H87" stroke="#c9962c" stroke-width="7"/>`,'h-krone':`<path d="M36 24 L32 -4 L47 10 L60 -10 L73 10 L88 -4 L84 24Z" fill="#ffc53d" ${s}/><circle cx="60" cy="15" r="4" fill="#d4262c"/>`}[w.kopf]||'';
+ const augen={'a-sonne':`<path d="M34 42h22v8q0 7-11 7t-11-7z M64 42h22v8q0 7-11 7t-11-7z M56 45h8" fill="#111" ${s}/>`,'a-stern':[45,75].map(x=>`<g transform="translate(${x} 48) scale(1.35)"><path d="${STERN}" fill="#ffc53d" stroke="${INK}" stroke-width="2"/><circle r="3" fill="${INK}"/></g>`).join('')+`<path d="M56 47h8" ${s}/>`,'a-var':`<rect x="31" y="38" width="58" height="20" rx="4" fill="#12333d" ${s}/><text x="60" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#6ff" font-family="sans-serif">VAR</text>`}[w.augen]||'';
+ const hals={'n-schal':`<path d="M34 78 Q60 92 86 78 L86 87 Q60 101 34 87Z" fill="${c2}" ${s}/><path d="M44 88 L42 112 L53 112 L54 91Z" fill="${c1}" ${s}/>`,'n-fliege':`<path d="M60 86 L45 78 V95Z M60 86 L75 78 V95Z" fill="#e0468f" ${s}/><circle cx="60" cy="86" r="4" fill="#e0468f" ${s}/>`,'n-medaille':`<path d="M46 80 L60 98 L74 80" fill="none" stroke="#1f56c4" stroke-width="5"/><circle cx="60" cy="103" r="8" fill="#ffc53d" ${s}/>`,'n-gold':`<path d="M40 80 Q60 104 80 80" fill="none" stroke="#e2a81d" stroke-width="5" stroke-dasharray="4 2"/><rect x="47" y="95" width="26" height="15" rx="3" fill="#ffc53d" ${s}/><text x="60" y="107" text-anchor="middle" font-size="10" font-weight="800" font-family="sans-serif" fill="${INK}">½ kg</text>`}[w.hals]||'';
+ const hand=WI[w.hand];
+ return `<svg viewBox="-4 -22 134 164" class="fig" aria-hidden="true"><defs>${stoffM(c,id)}</defs>
+ <ellipse cx="60" cy="136" rx="38" ry="5" fill="#0002"/><ellipse cx="45" cy="131" rx="13" ry="7" fill="#f0a9a0" ${s}/><ellipse cx="75" cy="131" rx="13" ry="7" fill="#f0a9a0" ${s}/>
+ <path d="M26 104 Q22 74 60 74 Q98 74 94 104 Q94 130 60 130 Q26 130 26 104Z" fill="url(#${id})" ${s}/>
+ <path d="M29 88 Q12 92 11 106 M91 88 Q108 90 110 100" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M29 88 Q12 92 11 106 M91 88 Q108 90 110 100" fill="none" stroke="#d88a3d" stroke-width="7.5" stroke-linecap="round"/>
+ <circle cx="11" cy="107" r="9" fill="#fff" ${s}/><circle cx="110" cy="101" r="9" fill="#fff" ${s}/>
+ <circle cx="33" cy="23" r="10" fill="#d88a3d" ${s}/><circle cx="87" cy="23" r="10" fill="#d88a3d" ${s}/><circle cx="33" cy="23" r="4" fill="#f0a9a0"/><circle cx="87" cy="23" r="4" fill="#f0a9a0"/>
+ <ellipse cx="60" cy="48" rx="37" ry="33" fill="#e39a4a" ${s}/><path d="M60 17 Q50 32 54 44 H66 Q70 32 60 17Z" fill="#fff3dc"/>
+ <circle cx="${36-b}" cy="63" r="${R}" fill="#fff3dc" ${s}/><circle cx="${84+b}" cy="63" r="${R}" fill="#fff3dc" ${s}/><path d="M37 60 Q60 48 83 60 Q82 78 60 79 Q38 78 37 60Z" fill="#fff3dc"/>
+ ${b>1?`<path d="M${30-b} 60q4-5 8 0M${82+b} 60q4-5 8 0" fill="none" stroke="#c98" stroke-width="2.5"/>`:''}
+ <circle cx="45" cy="47" r="5.5" fill="${INK}"/><circle cx="75" cy="47" r="5.5" fill="${INK}"/><circle cx="47" cy="45" r="2" fill="#fff"/><circle cx="77" cy="45" r="2" fill="#fff"/>
+ <ellipse cx="60" cy="57" rx="5" ry="3.6" fill="#d9626a" ${s}/>${mund}${augen}${kopf}${hals}
+ ${hand?`<text x="112" y="99" font-size="30" text-anchor="middle">${hand.e}</text>`:''}</svg>`}
+function flo(o={}){const c=club(),a=FARBEN[c.c1],b=FARBEN[c.c2],s=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ return `<svg viewBox="0 0 120 164" class="fig" aria-hidden="true"><ellipse cx="60" cy="158" rx="34" ry="5" fill="#0002"/>
+ <path d="M42 112 H78 L80 150 H64 L60 124 L56 150 H40Z" fill="#23262d" ${s}/><path d="M38 150h19v7H32q0-6 6-7z M82 150H63v7h25q0-6-6-7z" fill="#fff" ${s}/>
+ <path d="M36 76 Q60 64 84 76 L82 118 H38Z" fill="${a}" ${s}/><path d="M60 72 V118" stroke="${b}" stroke-width="4"/><path d="M36 78 L20 104 L30 111 L42 94Z" fill="${a}" ${s}/><path d="M25 97l9 7" stroke="${b}" stroke-width="4"/>
+ <path d="M84 78 L${o.zeig?'106 58 L98 50 L78 74':'100 104 L90 111 L78 94'}Z" fill="${a}" ${s}/><circle cx="${o.zeig?104:96}" cy="${o.zeig?52:110}" r="6.5" fill="#f3c6a0" ${s}/>
+ <rect x="8" y="98" width="24" height="30" rx="3" fill="#fff" ${s}/><path d="M13 106l6 6m0-6l-6 6M22 119a3 3 0 1 0 .1 0" fill="none" stroke="#1b8a4b" stroke-width="2.5"/>
+ <circle cx="60" cy="42" r="26" fill="#f3c6a0" ${s}/><path d="M32 52 Q28 26 44 20 H78 Q92 26 88 52 L82 40 L76 34 L70 39 L63 34 L56 40 L49 34 L43 40 L38 41Z" fill="#ffd94f" ${s}/>
+ <path d="M34 28 Q38 8 60 8 Q82 8 86 28Z" fill="${a}" ${s}/><path d="M80 23 Q102 22 106 31 L76 31Z" fill="${b}" ${s}/><text x="58" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="${b}" font-family="sans-serif">FLO</text>
+ <circle cx="50" cy="44" r="3.6" fill="${INK}"/><circle cx="71" cy="44" r="3.6" fill="${INK}"/><path d="M50 54 Q60 ${o.mood==='froh'?68:62} 71 54" fill="${o.mood==='froh'?'#fff':'none'}" ${s}/>
+ <path d="M50 70 L58 88 L70 70" fill="none" stroke="${INK}" stroke-width="2"/><rect x="53" y="86" width="11" height="8" rx="4" fill="#ffc53d" ${s}/></svg>`}
+
+/* ===== SPIELER: Körper im Vereinstrikot, eigener Kopf je Figur (Raster 80 × 112, Kopfmitte 40/30) ===== */
+const Z=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const el=(x,y,rx,ry,f,r=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${r?Z:''}/>`,pf=(d,f='none',r=1)=>`<path d="${d}" fill="${f}" ${r?Z:''}/>`;
+const aug=(a,b,y,r=3.2)=>[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x+1}" cy="${y-1.1}" r="${r*.35}" fill="#fff"/>`).join('');
+const KOPF={
+ k1:{h:'#fff',nr:3,k:()=>pf('M31 12q-3-10 5-8 1-8 7-2 7-4 6 6l-4 8H33z','#e23b3b')+el(40,29,19,20,'#fff')+pf('M33 32h14l-7 9z','#f6a21c')+pf('M37 41q3 9 6 0z','#e23b3b')+aug(33,47,25)},
+ k2:{h:'#58b947',nr:7,k:()=>el(27,14,8.5,8.5,'#58b947')+el(53,14,8.5,8.5,'#58b947')+el(40,31,25,18,'#58b947')+el(27,14,5,5,'#fff',0)+el(53,14,5,5,'#fff',0)+aug(28,52,14,3)+pf('M22 34q18 14 36 0')+el(24,33,3.5,2.2,'#f2a0a0',0)+el(56,33,3.5,2.2,'#f2a0a0',0)},
+ k3:{h:'#e8c79a',nr:4,k:()=>pf('M40 0l5 7 8-5 2 9 9-1-1 9 8 3-4 8 6 6-8 4 2 9H13l2-9-8-4 6-6-4-8 8-3-1-9 9 1 2-9 8 5z','#7a5232')+pf('M22 34q0-18 18-13 18-5 18 13 0 15-18 15T22 34z','#f0d2a6')+aug(33,47,31)+el(40,38,4,3,INK,0)+pf('M35 43q5 4 10 0')},
+ k4:{h:'#a4c95a',nr:9,r:()=>el(40,72,27,25,'#6b7d2c')+pf('M22 60l8 8M58 60l-8 8M18 78h10M62 78H52'),k:()=>el(40,30,20,20,'#a4c95a')+pf('M21 24q19-10 38 0l-1-7Q40 6 22 17z','var(--c1)')+aug(32,48,30)+pf('M31 40q9 6 18 0')},
+ k5:{h:'#f08a34',nr:10,r:()=>pf('M58 84q22 2 18-22-14 2-22 14z','#f08a34')+pf('M76 62q-8 1-12 6 5 4 11 5 2-5 1-11z','#fff'),k:()=>pf('M19 24L18 2l16 9zM61 24L62 2 46 11z','#f08a34')+pf('M16 26Q40 0 64 26 60 44 40 50 20 44 16 26z','#f08a34')+pf('M17 29q14 0 23 14 9-14 23-14-5 15-23 21Q22 44 17 29z','#fff')+aug(31,49,27)+el(40,43,4,3,INK,0)},
+ k6:{h:'#f7a8b8',nr:5,k:()=>pf('M20 20L16 4l16 7zM60 20L64 4 48 11z','#ee8aa0')+el(40,30,23,20,'#f7a8b8')+el(40,35,10,7.5,'#ee8aa0')+el(36.5,35,1.8,3,INK,0)+el(43.5,35,1.8,3,INK,0)+aug(29,51,26)+pf('M34 46q6 4 12 0')},
+ k7:{h:'#c98d55',nr:11,r:()=>pf('M54 92q24 8 24-10-10 4-22-4z','#c98d55'),k:()=>pf('M27 18Q14-8 24-8q9 2 12 22zM53 18Q66-8 56-8q-9 2-12 22z','#c98d55')+pf('M27 9q-5-11-2-12 4 2 5 13zM53 9q5-11 2-12-4 2-5 13z','#f0c9b0',0)+pf('M22 24q18-20 36 0 1 12-7 18-11 12-22 0-8-6-7-18z','#c98d55')+el(40,38,10,9,'#efd0ae',0)+aug(31,49,26)+el(40,34,4.5,3.2,INK,0)+pf('M35 42q5 4 10 0')},
+ k8:{h:'#4b4f58',nr:2,br:1.12,k:()=>el(17,30,6,7,'#8b8178')+el(63,30,6,7,'#8b8178')+pf('M17 30Q16 4 40 4t23 26q0 21-23 21T17 30z','#4b4f58')+pf('M23 26q8-9 17-3 9-6 17 3 3 22-17 22T23 26z','#a89c90')+pf('M25 23q8-4 13 0M55 23q-8-4-13 0')+aug(32,48,28)+el(37,36,1.6,1.3,INK,0)+el(43,36,1.6,1.3,INK,0)+pf('M32 42q8 5 16 0')},
+ k9:{h:'#4b8fd6',nr:1,br:1.2,k:()=>'<path d="M40 7V-4M39 0Q38-11 27-6M41 0Q42-11 53-6" fill="none" stroke="#5fb4ea" stroke-width="7" stroke-linecap="round"/><path d="M40 7V-4M39 0Q38-11 27-6M41 0Q42-11 53-6" fill="none" stroke="#d3efff" stroke-width="3.4" stroke-linecap="round"/>'+pf('M10 32Q10 6 40 6t30 26q0 20-30 20T10 32z','#4b8fd6')+pf('M12 37q28 12 56 0-4 15-28 15T12 37z','#eaf5ff')+pf('M24 45v5M32 47v5M40 48v4M48 47v5M56 45v5')+aug(22,58,29)},
+ k10:{h:'#fff',nr:8,r:()=>pf('M58 78q20 0 18 20-6-6-9 2-2-10-12-10z','#b06be0'),k:()=>pf('M40-12l6 21H34z','#ffc53d')+pf('M36 1l7-2M35 5l10-2')+pf('M24 16L22 4l12 6zM56 16l2-12-12 6z','#fff')+pf('M19 26q2-20 21-20t21 20q-2 24-21 24T19 26z','#fff')+el(40,42,10,6.5,'#ffe9f0',0)+pf('M35 45q5 4 10 0')+pf('M36 7q-20 0-22 16 0 12 5 18 1-18 14-22z','#ff6aa9')+pf('M33 12Q20 16 18 30','none').replace(INK,'#ffc53d')+aug(33,50,27)+el(36.5,40,1.1,1.4,INK,0)+el(43.5,40,1.1,1.4,INK,0)}
+};
+function spieler(id,o={}){const k=KOPF[id],c=club(),p='t'+(++UID),b=k.br||1,s2=FARBEN[c.c2],s1=FARBEN[c.c1],ziff=c.m==='uni'?(hell(s1)?INK:'#fff'):INK;
+ const bein=x=>pf(`M${x} 88v14`).replace('stroke-width="2.6"','stroke-width="10"')+`<path d="M${x} 88v8" stroke="${k.h}" stroke-width="5.5"/><path d="M${x} 95v7" stroke="${s1}" stroke-width="5.8"/>`+pf(`M${x-6} 108q-1-7 6-7t8 7z`,'#23262d');
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${k.h}" stroke-width="6.2" stroke-linecap="round"/>`;
+ return `<g><defs>${stoffM(c,p)}</defs>${el(40,109,24,4,'#0003',0)}${k.r?k.r():''}${bein(32)}${bein(49)}<g transform="translate(40 0) scale(${b} 1) translate(-40 0)">${arm('M23 60q-11 7-9 17')}${arm(o.hoch?'M57 60q11-4 13-17':'M57 60q11 7 9 17')}${pf('M26 78h28l3 14H42l-2-6-2 6H23z',s2)}${pf('M24 52q16-7 32 0l9 13-9 5v12H24V70l-9-5z',`url(#${p})`)}<circle cx="40" cy="69" r="8" fill="#fff" stroke="${INK}" stroke-width="1.4"/><text x="40" y="73.4" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}" font-family="sans-serif">${k.nr}</text></g>${k.k()}</g>`}
+const spielerSVG=id=>`<svg viewBox="0 -16 80 130" aria-hidden="true">${spieler(id)}</svg>`;
+
+/* ===== STADION: jedes Teil einzeln, damit der Laden es auch allein zeigen kann ===== */
+function fans(x0,x1,y,s,seed){const c=club(),A=[FARBEN[c.c1],FARBEN[c.c1],FARBEN[c.c2],'#33415e','#e9b949'],H=['#f3c6a0','#d99a6c','#8d5a3b','#f7d9bd'],B={},K={},R1={};let q=seed*37+11;const z=()=>(q=(q*173+37)%9973)/9973;
+ for(let x=x0+5*s;x<x1-3*s;x+=9.4*s){if(z()<.06)continue;const X=(x+(z()-.5)*2*s),Y=y-z()*1.6*s,a=A[Math.floor(z()*5)],h=H[Math.floor(z()*4)],f=n=>n.toFixed(1);
+  B[a]=(B[a]||'')+`M${f(X-3.9*s)} ${f(Y)}v${f(-5.5*s)}q0 ${f(-3.4*s)} ${f(3.9*s)} ${f(-3.4*s)}t${f(3.9*s)} ${f(3.4*s)}v${f(5.5*s)}z`;
+  K[h]=(K[h]||'')+`M${f(X-2.9*s)} ${f(Y-11*s)}a${f(2.9*s)} ${f(2.9*s)} 0 1 0 ${f(5.8*s)} 0a${f(2.9*s)} ${f(2.9*s)} 0 1 0 ${f(-5.8*s)} 0`;
+  R1[h]=(R1[h]||'')+`M${f(X-3.4*s)} ${f(Y-7*s)}l${f(-1.6*s)} ${f(-8*s)}M${f(X+3.4*s)} ${f(Y-7*s)}l${f(1.6*s)} ${f(-8*s)}`}
+ return `<g class="fans">${Object.entries(R1).map(([f,d])=>`<path class="arme" d="${d}" stroke="${f}" stroke-width="${2*s}" stroke-linecap="round" fill="none"/>`).join('')}${Object.entries(B).map(([f,d])=>`<path d="${d}" fill="${f}" stroke="#0f171355" stroke-width="${.7*s}"/>`).join('')}${Object.entries(K).map(([f,d])=>`<path d="${d}" fill="${f}" stroke="#0f171355" stroke-width="${.6*s}"/>`).join('')}</g>`}
+function rang(x,w,y,n,h,s,seed,aus=5){let o='';for(let i=0;i<n;i++){const X=x-i*aus,B=w+2*i*aus,Y=y+i*h;o+=`<path d="M${X} ${Y}h${B}l${aus} ${h}H${X-aus}z" fill="${i%2?'#8c99a6':'#9eabb7'}"/><path d="M${X} ${Y}h${B}" stroke="#e8edf1" stroke-width="1.4"/>`+fans(X+3,X+B-3,Y+h-1,s,seed+i)}return o}
+const TEIL={
+ 's-trib2':{v:'60 52 150 100',z:()=>`<path d="M44 60h312l24 94H20z" fill="#5f6d7a"/>`+rang(48,304,62,6,15,1.02,3,4)+[116,200,284].map((x,i)=>`<path d="M${x-5} 62h10l${(i-1)*3+4} 90h-18z" fill="#dfe5ea" stroke="#8c99a6"/>`).join('')},
+ 's-trib1':{v:'70 100 150 66',z:()=>`<path d="M74 116h252l14 46H60z" fill="#4c5964"/>`+rang(78,244,117,2,18,1.28,20,5)+`<path d="M58 152h284v12H58z" fill="#fff" stroke="${INK}" stroke-width="1.5"/>${[['Hantels Nussbar','#d4262c',60],['Flo TV','#1f56c4',155],['Kilo-Kekse','#12803f',250]].map(([t,f,x])=>`<rect x="${x}" y="153" width="${t==='Flo TV'?93:92}" height="10" fill="${f}"/><text x="${x+46}" y="161" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="sans-serif">${t}</text>`).join('')}`},
+ 's-dach':{v:'14 16 180 96',z:(h,u)=>{const y=h('s-trib2')?36:92,c=club(),a=FARBEN[c.c1],b=FARBEN[c.c2];return `<path d="M40 ${y+18}V${h('s-trib2')?150:156}M360 ${y+18}V${h('s-trib2')?150:156}" stroke="#5d6972" stroke-width="6"/><path d="M40 ${y+18}V${y+90}M360 ${y+18}V${y+60}" stroke="#aab5bf" stroke-width="2"/><path d="M18 ${y+22}Q200 ${y-22} 382 ${y+22}L366 ${y+30}Q200 ${y-4} 34 ${y+30}z" fill="${b}" stroke="${INK}" stroke-width="2"/><path d="M18 ${y+22}Q200 ${y-22} 382 ${y+22}L376 ${y+12}Q200 ${y-34} 24 ${y+12}z" fill="${a}" stroke="${INK}" stroke-width="2"/>${[70,120,170,230,280,330].map(x=>`<path d="M${x} ${y+16-14*(1-Math.pow((x-200)/182,2))}l${(200-x)*.06} -10" stroke="#fff9" stroke-width="2.5"/>`).join('')}`}},
+ 's-licht':{v:'-32 0 104 78',z:(h,u,n)=>[20,380].map(x=>{const r=x<200?1:-1;return `${n?`<path d="M${x} 26L${x+r*190} 300H${x+r*20}z" fill="#fff6c0" opacity=".13"/>`:''}<circle cx="${x}" cy="24" r="34" fill="#fff6c0" opacity="${n?.4:.28}"/><path d="M${x-5} 160L${x-2.5} 34h5L${x+5} 160z" fill="#7c8994" stroke="${INK}" stroke-width="1.6"/><path d="M${x-4} 134l7-18-6-18 5-18-4-18 4-16" fill="none" stroke="#4c5964" stroke-width="1.6"/><g transform="rotate(${r*7} ${x} 22)"><rect x="${x-21}" y="8" width="42" height="28" rx="4" fill="#2b3640" stroke="${INK}" stroke-width="2"/>${[0,1,2,3].map(i=>[15,28].map(y=>`<circle cx="${x-15+i*10}" cy="${y+.5}" r="4.1" fill="#fffbe0" stroke="#ffdf70" stroke-width="1.2"/>`).join('')).join('')}</g>`}).join('')},
+ 's-tafel':{v:'132 58 136 60',z:h=>{const c=club(),y=h('s-trib2')?68:78,f=Math.min(13,122/(c.name.length*.62));return `${h('s-trib2')?'':`<path d="M152 ${y+36}V162M248 ${y+36}V162" stroke="#5d6972" stroke-width="6"/>`}<rect x="134" y="${y-4}" width="132" height="44" rx="6" fill="#3a4651" stroke="${INK}" stroke-width="2.2"/><rect x="139" y="${y}" width="122" height="36" rx="3" fill="#0b1210"/><text x="200" y="${y+14}" text-anchor="middle" font-size="${f.toFixed(1)}" font-weight="800" fill="#fff" font-family="sans-serif">${esc(c.name)}</text><text x="200" y="${y+30}" text-anchor="middle" font-size="14" font-weight="800" fill="#ffc53d" font-family="sans-serif">${S.goals} ${S.goals===1?'TOR':'TORE'}</text><path d="M139 ${y+4}h122M139 ${y+9}h122M139 ${y+14}h122M139 ${y+19}h122M139 ${y+24}h122M139 ${y+29}h122" stroke="#0b121055"/><path d="M142 ${y+2}h40l-22 32h-18z" fill="#fff" opacity=".07"/>`}},
+ 's-wurst':{v:'2 96 84 78',z:()=>`<path d="M14 128h58v42H14z" fill="#fff1d0" stroke="${INK}" stroke-width="2"/><path d="M19 133h48v17H19z" fill="#5a3420"/><circle cx="35" cy="141" r="5" fill="#f3c6a0" stroke="${INK}" stroke-width="1.4"/><path d="M30 138q5-9 10 0z" fill="#fff" stroke="${INK}" stroke-width="1.2"/><path d="M47 146h14" stroke="#d98a3d" stroke-width="5" stroke-linecap="round"/><path d="M48 145q3-3 6 0t6 0" stroke="#ffd23d" stroke-width="1.6" fill="none"/><path d="M11 149h64v5H11z" fill="#b9793f" stroke="${INK}" stroke-width="1.6"/><path d="M9 130l6-15h56l6 15z" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${11.5+i*17} 129l${4.5-i*.6} -13h7l${1-i*.9} 13z" fill="#d4262c"/>`).join('')}<path d="M9 130a4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0 4.25 4.5 0 0 0 8.5 0z" fill="#fff" stroke="${INK}" stroke-width="1.4"/><rect x="22" y="101" width="42" height="13" rx="6.5" fill="#d98a3d" stroke="${INK}" stroke-width="2"/><path d="M27 107q4-4 8 0t8 0 8 0 8 0" stroke="#ffd23d" stroke-width="2.4" fill="none"/><text x="43" y="165" text-anchor="middle" font-size="8.5" font-weight="800" fill="#d4262c" textLength="52" lengthAdjust="spacingAndGlyphs" font-family="sans-serif">250 g WURST</text>`},
+ 's-statue':{v:'76 92 54 84',z:()=>{const g=hantel({wear:{},mood:'froh'}).replace(/(fill|stroke)="(#[0-9a-fA-F]{3,6}|url[^"]*)"/g,(m,a,f)=>{if(f==='#0002')return m;if(f===INK)return a+'="#7a5410"';if(f[0]==='u')return a+'="#d9a22e"';const v=f.length<7?'#'+[...f.slice(1,4)].map(x=>x+x).join(''):f;return a+`="${hell(v)?'#f8dc85':'#d9a22e'}"`});return `<path d="M84 160h38v12H84z" fill="#7d8994" stroke="${INK}" stroke-width="1.8"/><path d="M88 144h30v16H88z" fill="#aab5bf" stroke="${INK}" stroke-width="1.8"/><text x="103" y="155.5" text-anchor="middle" font-size="8" textLength="26" lengthAdjust="spacingAndGlyphs" font-weight="800" fill="${INK}" font-family="sans-serif">HANTEL</text>${g.replace('<svg ','<svg x="82" y="96" width="42" height="51" ')}<path d="M88 104l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#fff"/>`}},
+ 's-bus':{v:'278 108 118 66',z:()=>{const c=club(),a=FARBEN[c.c1],b=FARBEN[c.c2];return `<ellipse cx="338" cy="171" rx="54" ry="4" fill="#0004"/><path d="M288 166v-38q0-10 10-10h76q9 0 11 10l5 22v16z" fill="${a}" stroke="${INK}" stroke-width="2.2"/><path d="M289 153h101l1 9H289z" fill="${b}"/>${[295,314,333,352].map(x=>`<rect x="${x}" y="125" width="16" height="17" rx="2.5" fill="#bfe8fb" stroke="${INK}" stroke-width="1.5"/><path d="M${x+2} 139l7-12h4l-8 13z" fill="#fff9"/>`).join('')}<path d="M371 125h6q4 0 5 4l4 18h-15z" fill="#bfe8fb" stroke="${INK}" stroke-width="1.5"/><text x="332" y="151" text-anchor="middle" font-size="7.5" font-weight="800" fill="${hell(a)?INK:'#fff'}" font-family="sans-serif">${esc(c.name)}</text><circle cx="387" cy="158" r="2.6" fill="#fff3a0" stroke="${INK}"/>${[308,367].map(x=>`<circle cx="${x}" cy="166" r="8.5" fill="#23262d" stroke="${INK}" stroke-width="1.5"/><circle cx="${x}" cy="166" r="3.6" fill="#c7d0d8"/>`).join('')}`}},
+ 's-bank':{v:'192 126 90 56',z:()=>{const a=FARBEN[club().c1];return `<path d="M204 176v-26q0-14 14-14h40q14 0 14 14v26" fill="#dff3fc88" stroke="${INK}" stroke-width="2"/><path d="M204 150q0-14 14-14h40q14 0 14 14l-3 0q-2-9-12-9h-38q-10 0-12 9z" fill="${a}" stroke="${INK}" stroke-width="1.6"/>${[211,226,241,256].map(x=>`<path d="M${x} 170v-13q0-3 3-3h5q3 0 3 3v13z" fill="${a}" stroke="${INK}" stroke-width="1.5"/>`).join('')}<path d="M208 170h60" stroke="${INK}" stroke-width="4"/>`}},
+ 's-fahne':{v:'-6 166 56 44',z:()=>{const c=club();return [[9,208,1],[391,208,1]].map(([x,y,s])=>{const r=x<200?1:-1;return `<path d="M${x} ${y}v${-34*s}" stroke="${INK}" stroke-width="${3.6*s}" stroke-linecap="round"/><path d="M${x} ${y}v${-34*s}" stroke="#fff" stroke-width="${1.8*s}" stroke-linecap="round"/><path d="M${x} ${y-34*s}q${r*9*s} ${-4*s} ${r*24*s} ${3*s}l${-r*4*s} ${6*s} ${r*3*s} ${7*s}q${-r*14*s} ${-6*s} ${-r*23*s} ${-1*s}z" fill="${FARBEN[c.c1]}" stroke="${INK}" stroke-width="1.6"/><circle cx="${x+r*11*s}" cy="${y-28*s}" r="${3*s}" fill="${FARBEN[c.c2]}"/>`}).join('')}},
+ 's-feuer':{v:'20 0 120 84',z:()=>[[76,34,'#ffc53d',30],[206,22,'#ff6aa9',22],[318,40,'#6ff0ff',30],[140,60,'#a6ff7a',16],[258,66,'#ffd9a0',15]].map(([x,y,f,R])=>Array.from({length:16},(_,i)=>{const w=i*Math.PI/8,k=i%2?.72:1,X=x+R*k*Math.cos(w),Y=y+R*k*Math.sin(w);return `<path d="M${(x+R*.3*Math.cos(w)).toFixed(1)} ${(y+R*.3*Math.sin(w)).toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="${f}" stroke-width="2" stroke-linecap="round"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="2.3" fill="#fff"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="${R*.2}" fill="#fff"/>`).join('')},
+ 's-rasen':{v:'110 160 180 130',z:()=>{let o='',y=166,h=9,i=0;while(y<300){o+=`<rect y="${y.toFixed(1)}" width="400" height="${(h+.6).toFixed(1)}" fill="${i++%2?'#35a857':'#2a9449'}"/>`;y+=h;h*=1.24}return o+linien()}}
+};
+const linien=()=>`<g fill="none" stroke="#fff" stroke-width="2.6" opacity=".92"><path d="M-4 180H404M-4 291H404M200 180V291"/><ellipse cx="200" cy="230" rx="58" ry="27"/><path d="M-4 196H44L20 268H-4M404 196H356L380 268H404"/></g><ellipse cx="200" cy="230" rx="3.4" ry="2" fill="#fff"/>`;
+const platzOrt=[[156,222,.62],[208,216,.62],[258,222,.62],[310,216,.62],[362,222,.62],[180,290,.8],[231,297,.8],[283,290,.8],[334,297,.8],[378,289,.8]];
+function szene(own=S.own){const h=x=>own.includes(x),u='s'+(++UID),n=h('s-feuer'),t=(id)=>h(id)?TEIL[id].z(h,u,n):'';
+ const baum=(x,y,s)=>`<path d="M${x-2*s} ${y}h${4*s}v${-10*s}h${-4*s}z" fill="#7a5232"/><circle cx="${x}" cy="${y-17*s}" r="${10*s}" fill="${n?'#1d5a3a':'#3f9b4c'}"/><circle cx="${x-4*s}" cy="${y-20*s}" r="${5*s}" fill="${n?'#256b46':'#5bb562'}"/>`;
+ const kad=W.filter(w=>w.c==='kader').map((w,i)=>[w.id,...platzOrt[i],i]).filter(k=>h(k[0])).sort((a,b)=>a[2]-b[2]);
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="Dein Stadion"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n?'#0e1740':'#4fb0ea'}"/><stop offset="1" stop-color="${n?'#46508f':'#d8f1fd'}"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a1d" stop-opacity=".38"/><stop offset=".35" stop-color="#0b3a1d" stop-opacity="0"/></linearGradient></defs>
+ <rect width="400" height="180" fill="url(#${u}h)"/>${n?Array.from({length:26},(_,i)=>`<circle cx="${(i*83)%400}" cy="${(i*37)%110}" r="${i%3?.9:1.5}" fill="#fff"/>`).join(''):`<circle cx="338" cy="38" r="26" fill="#fff3b0" opacity=".5"/><circle cx="338" cy="38" r="17" fill="#ffdf60"/>${[[62,44,1],[176,26,.7],[262,60,.55]].map(([x,y,s])=>`<path d="M${x} ${y}q${2*s} ${-13*s} ${16*s} ${-10*s} ${7*s} ${-14*s} ${21*s} ${-6*s} ${17*s} ${-3*s} ${17*s} ${16*s}z" fill="#fff" opacity=".95"/>`).join('')}`}
+ ${t('s-feuer')}<path d="M0 142Q70 108 140 134T290 126T400 138V180H0z" fill="${n?'#17483a':'#8ccf86'}"/><path d="M0 154Q90 134 190 150T400 148V180H0z" fill="${n?'#123b2e':'#63b566'}"/>
+ ${[[30,166,1.2],[62,162,.9],[118,164,1],[166,160,.8],[236,164,1.1],[286,160,.85],[334,164,1.15],[376,162,.9]].map(b=>baum(...b)).join('')}
+ ${h('s-licht')?t('s-licht'):''}${t('s-trib2')}${t('s-trib1')}${t('s-dach')}
+ ${h('s-trib1')||h('s-trib2')?'':fans(112,176,168,1.35,9)+fans(224,262,168,1.35,14)}${t('s-tafel')}
+ ${h('s-trib1')?'':`<path d="M0 166H400" stroke="${INK}" stroke-width="7"/><path d="M0 166H400" stroke="#fff" stroke-width="4"/>${Array.from({length:17},(_,i)=>`<path d="M${i*25} 156v18" stroke="${INK}" stroke-width="6"/><path d="M${i*25} 157v16" stroke="#fff" stroke-width="3.4"/>`).join('')}`}
+ <rect y="166" width="400" height="134" fill="#4c9a4a"/>${h('s-rasen')?t('s-rasen'):`<ellipse cx="205" cy="232" rx="62" ry="15" fill="#96793f" opacity=".55"/><ellipse cx="330" cy="262" rx="40" ry="9" fill="#96793f" opacity=".45"/><ellipse cx="60" cy="204" rx="30" ry="6" fill="#96793f" opacity=".4"/>${Array.from({length:22},(_,i)=>{const x=(i*71)%392,y=190+(i*43)%100;return `<path d="M${x} ${y}l-3-7M${x} ${y}v-8M${x} ${y}l3-7" stroke="#2f7a35" stroke-width="1.8"/>`}).join('')}${linien()}`}<rect y="166" width="400" height="134" fill="url(#${u}g)"/>
+ ${t('s-wurst')}${t('s-statue')}${t('s-bank')}${t('s-bus')}${t('s-fahne')}
+ ${kad.map(([id,x,y,s,i])=>`<g transform="translate(${x-40*s} ${y-110*s}) scale(${s})"><g class="wipp" style="animation-delay:${-i*.37}s">${spieler(id,{hoch:i%3===1})}</g></g>`).join('')}
+ <svg x="0" y="186" width="82" height="112" viewBox="0 0 120 164">${flo({mood:'froh'})}</svg><svg x="70" y="196" width="83" height="102" viewBox="-4 -22 134 164">${hantel().replace('<svg ','<svg x="-4" y="-22" width="134" height="164" ')}</svg></svg>`}
+const teilSVG=id=>{const h=x=>x===id||(id==='s-dach'&&x==='s-trib2')||(id==='s-licht');return `<svg viewBox="${TEIL[id].v}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-200" y="-200" width="800" height="700" fill="${id==='s-feuer'?'#1b2558':'#bfe6fa'}"/>${id==='s-rasen'?'':'<rect x="-200" y="168" width="800" height="340" fill="#4c9a4a"/>'}${id==='s-dach'?TEIL['s-trib2'].z(h):''}${TEIL[id].z(h,'x',false)}</svg>`};
+/* Hintergrund beim Torschuss, 360 × 270 */
+const torBild=()=>{const u='q'+(++UID),n=S.own.includes('s-feuer');let st='',y=152,hh=9,i=0;while(y<270){st+=`<rect y="${y.toFixed(1)}" width="360" height="${(hh+.6).toFixed(1)}" fill="${i++%2?'#35a857':'#2a9449'}"/>`;y+=hh;hh*=1.3}
+ return `<svg viewBox="0 0 360 270" preserveAspectRatio="none"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n?'#0e1740':'#4fb0ea'}"/><stop offset="1" stop-color="${n?'#46508f':'#d8f1fd'}"/></linearGradient></defs><rect width="360" height="160" fill="url(#${u})"/><path d="M0 18h360v126H0z" fill="#5f6d7a"/>${rang(0,360,20,6,19,1.42,40,0)}<path d="M-4 0h368v13q-184-12-368 6z" fill="var(--c1)" stroke="${INK}" stroke-width="2"/><path d="M0 134h360v20H0z" fill="#fff" stroke="${INK}" stroke-width="2"/><rect y="136" width="120" height="16" fill="#d4262c"/><rect x="120" y="136" width="120" height="16" fill="#1f56c4"/><rect x="240" y="136" width="120" height="16" fill="#12803f"/>${st}
+ <path d="M22 160H338M4 200H356" stroke="#fff" stroke-width="4"/><path d="M45 40H315V160H45z" fill="#0f171340"/><path d="M45 40l16 16h238l16-16M61 56v92M299 56v92M61 148h238M61 148l-16 12M299 148l16 12" stroke="#e8edf1" stroke-width="2" fill="none" opacity=".8"/><path d="${Array.from({length:23},(_,i)=>`M${57+i*11.2} 42V158`).join('')}${Array.from({length:10},(_,i)=>`M47 ${50+i*11.2}H313`).join('')}" stroke="#fff" stroke-width="1" opacity=".62"/><path d="M45 162V40H315V162" fill="none" stroke="${INK}" stroke-width="12"/><path d="M45 162V40H315V162" fill="none" stroke="#fff" stroke-width="8"/><ellipse cx="180" cy="248" rx="32" ry="6" fill="#0004"/></svg>`};
+
+/* ===== FUSSBALL-LOOK DER AUFGABEN ===== */
+// Gewichtsstein als kleiner Spieler: Metallknauf als Kopf, Vereinstrikot, Gewicht auf der Brust. Das 1-kg-Stück ist Kapitän.
+const STG={1000:[50,72],500:[46,62],200:[43,55],100:[41,50],50:[36,46],20:[34,43],10:[33,41],5:[29,39],2:[29,37],1:[29,36]};
+function steinSpieler(g){const[w,h]=STG[g],kg=g===1000,c=club(),id='g'+(++UID),r=Math.min(9.5,h*.15),k=2*r-1,m=w/2,s=`stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`,met=kg?['#ffe08a','#d99e1f']:['#eef2f5','#93a0ab'],py=k+(h-k)*.3;
+ return `<svg class="steinsp" viewBox="0 0 ${w} ${h}" style="width:${w}px;height:${h}px" aria-hidden="true"><defs>${stoffM(c,id)}<linearGradient id="${id}m"><stop offset=".2" stop-color="${met[0]}"/><stop offset="1" stop-color="${met[1]}"/></linearGradient></defs>
+ <path d="M3 ${h-1.2}v-6q0-2 2-2h${w-10}q2 0 2 2v6z" fill="url(#${id}m)" ${s}/><path d="M5 ${h-7}V${k+9}Q5 ${k} ${m-6} ${k}h12Q${w-5} ${k} ${w-5} ${k+9}V${h-7}z" fill="${kg?FARBEN[c.c1]:`url(#${id})`}" ${s}/>
+ <path d="M6 ${k+5}L1.5 ${k+15}l4.5 2.5M${w-6} ${k+5}l4.5 10-4.5 2.5" fill="${FARBEN[c.c2]}" ${s}/>${kg?`<path d="M${w-5} ${k+7}l3.4 7" stroke="#ffc53d" stroke-width="4"/>`:''}
+ <circle cx="${m}" cy="${r+1}" r="${r}" fill="url(#${id}m)" ${s}/><circle cx="${m-r*.36}" cy="${r+.6}" r="1.4" fill="${INK}"/><circle cx="${m+r*.36}" cy="${r+.6}" r="1.4" fill="${INK}"/><path d="M${m-r*.3} ${r+4}q${r*.3} 2 ${r*.6} 0" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
+ <rect x="2.6" y="${py}" width="${w-5.2}" height="15.5" rx="3.5" fill="#fff" stroke="${INK}" stroke-width="1.3"/><text x="${m}" y="${py+12}" text-anchor="middle" font-size="${g>=100&&!kg?12.2:12.8}" font-weight="800" fill="${INK}" font-family="ui-rounded,system-ui,sans-serif">${kg?'1 kg':g+' g'}</text></svg>`}
+const trikot=(html,art='')=>`<span class="tri ${art}"><svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><path class="tk" d="M33 4Q50 13 67 4L98 17 91 41 82 37V77H18V37L9 41 2 17z"/><path class="ts" d="M3.5 22L10 40l5-2.5-7-18zM96.5 22L90 40l-5-2.5 7-18zM18 70h64v7H18z"/><path class="tr" d="M33 4Q50 13 67 4L98 17 91 41 82 37V77H18V37L9 41 2 17z"/></svg><span class="tl">${html}</span></span>`;
+const FORMEL=/^[\d½¼¾][^A-ZÄÖÜa-zäöü]*(?:(?:kg|g)[^A-ZÄÖÜa-zäöü]*)+$/;
+// Formel-Aufgaben stehen auf der Wechseltafel (umrechnen) oder der Anzeigetafel (rechnen)
+function tafelBild(t){const u=t.q.match(/^(.+?) = \? (kg|g)$/);
+ if(u&&!u[1].includes('+')&&t.f.length===1){const v=A.fertig?(t.f[0].u==='kg'&&!Number.isInteger(t.f[0].a)?t.f[0].a.toFixed(3):tsd(t.f[0].a)).replace('.',','):A.w[0];return{titel:'Auswechslung! Gleich schwer muss rein.',ein:1,h:`<div class="wechsel"><div class="raus"><small>▼ raus</small><b>${tx(u[1])}</b></div><div class="rein"><small>▲ rein</small><b><span class="tipp">${v||'?'}</span> ${u[2]}</b></div></div>`}}
+ return{titel:/\? .*=|\+ \?/.test(t.q)&&!/= \?/.test(t.q)?'Was fehlt noch?':/= \? kg \? g/.test(t.q)?'Auswechslung! Kilo und Gramm trennen.':'Rechne für die Anzeigetafel!',h:`<div class="led">${tx(t.q)}</div>`}}
+// kleine Szene über den Textaufgaben
+function szeneText(t){const z=(t.q.match(/\d+/g)||[]).map(Number),n=(e,k)=>`<span>${e.repeat(k)}</span>`,mini=f=>`<span class="fi">${f}</span>`,bus=mini(teilBus());
+ const m={netz:()=>`<span class="netz">${'⚽'.repeat(z[0])}</span>`,allein:()=>mini(hantel({mood:'froh'}))+n('⚽',1),rest:()=>mini(hantel({mood:'froh',backe:3}))+n('🥜',3),brRest:()=>mini(hantel({mood:'froh',backe:3}))+n('🥜',3),lauf:()=>mini(flo({mood:'froh'}))+'<span class="huet">▲ ▲ ▲ ▲</span>',tuete:()=>`<span class="bilder">${['k2','k5','k9'].map(k=>`<i>${spielerSVG(k)}</i>`).join('')}</span>`,kuchen:()=>`<span class="kuchen" style="grid-template-columns:repeat(${z[1]},1fr)">${'<i></i>'.repeat(z[0]*z[1])}</span>`,flasche:()=>n('🥤',z[0]),reise:()=>bus+n('🏟️',1),koffer:()=>bus+n('🧳',3),trikots:()=>`<span class="leine">${trikot('','an').repeat(z[0])}</span>`,raeder:()=>n('🚗🚲',2),apfel:()=>n('🍎',z[0]),treff:()=>`<span class="treff"><i>🚴</i>🏟️<i class="um">🚴</i></span>`}[t.art];
+ return m?`<div class="szt" aria-hidden="true">${m()}</div>`:''}
+const teilBus=()=>`<svg viewBox="280 112 116 64" aria-hidden="true">${TEIL['s-bus'].z()}</svg>`;
+
+/* ===== NAVIGATION ===== */
+const zeig=(id,h)=>{for(const v of document.querySelectorAll('.view'))v.classList.toggle('on',v.id===id);if(h!==undefined)$('#'+id).innerHTML=h;window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){}};
+const rede=(f,t)=>`<div class="rede">${f}<div class="blase">${t}</div></div>`;
+const kopfz=t=>`<div class="top"><button class="rund" data-a="home" aria-label="Zurück">←</button><h1 class="sp">${t}</h1><span class="chip">🪙 ${S.coins}</span></div>`;
+const sterne=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+let G0=null; // Gründung
+function gruenden(neu){if(neu!==false)G0=G0||{...club(),name:S.club?S.club.name:''};const alt=S.club;S.club={...G0,name:G0.name||'Mein Verein'};farben();
+ const f=k=>`<div class="farben">${Object.keys(FARBEN).map(x=>`<button data-a="farbe" data-k="${k}" data-v="${x}" class="${G0[k]===x?'an':''}" style="background:${FARBEN[x]}" aria-label="${x}"></button>`).join('')}</div>`;
+ const h=`<div class="card">${rede(flo({zeig:1}),`<h2>${alt&&G0.da?'Neuer Look?':'Hallo Louis!'}</h2>${alt&&G0.da?'Such dir Farben und Muster aus.':'Ich bin Trainer Flo. Du bist ab heute der Manager. Wie heißt dein Verein?'}`)}</div>
+ <div class="card"><h3>Vereinsname</h3><div class="namen">${NAMEN.map(n=>`<button data-a="name" data-v="${n}" class="${G0.name===n?'sel':''}">${n}</button>`).join('')}</div><input id="vn" maxlength="18" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="oder selbst schreiben" aria-label="Vereinsname" value="${esc(G0.name)}"></div>
+ <div class="card"><div style="width:150px;margin:0 auto">${hantel()}</div><h3>Farbe 1</h3>${f('c1')}<h3 style="margin-top:14px">Farbe 2</h3>${f('c2')}<h3 style="margin-top:14px">Trikot</h3><div class="namen">${Object.entries(MUSTER).map(([k,n])=>`<button data-a="muster" data-v="${k}" class="${G0.m===k?'sel':''}">${n}</button>`).join('')}</div></div>
+ <button class="btn w" data-a="gruenden">Fertig, ab ins Stadion!</button>`;
+ const y=scrollY;S.club=alt;zeig('start',h);if(neu===false)scrollTo(0,y)}
+
+/* ===== SPIELKALENDER ===== */
+// Drei Spiele pro Spieltag: zwei nach festem Plan, dazu das Topspiel (die Station, die gerade am meisten klemmt; samstags das Pokalspiel).
+// Kurz vor der Arbeit wird es weniger. Feiertage sind frei, verpasste Tage bleiben ohne Tadel einfach leer.
+const ORD=['waage','kilo','halb','komma','duell','ordnung','tasche','bus'];
+const tagPlus=(i,n)=>{const d=new Date(i+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const tage=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const datum=(i,o={weekday:'long',day:'numeric',month:'long'})=>new Date(i+'T12:00').toLocaleDateString('de-DE',o);
+const frei=i=>['12-24','12-25','12-26','12-31','01-01'].includes(i.slice(5));
+const saison=()=>{if(!S.saison){S.saison=iso();save()}return S.saison};
+const spieltag=i=>{let n=0;for(let d=saison();d<=i;d=tagPlus(d,1))if(!frei(d)&&d!==S.exam)n++;return n};
+// fester Teil des Plans; null steht für das Topspiel, dessen Gegner erst am Tag selbst feststeht
+function ansetzung(i){const r=tage(i,S.exam);if(i<saison()||r===0||frei(i))return[];if(r===1)return['finale'];
+ const k=(spieltag(i)-1)*2,a=ORD[k%8],b=ORD[(k+1)%8];return r===2?[a,'finale']:[a,b,k>5&&new Date(i+'T12:00').getDay()===6?'finale':null]}
+function topspiel(ohne){const l=ORD.filter(x=>!ohne.includes(x)),g=l.filter(x=>S.stars[x]),q=x=>{const s=S.stat[x]||[0,1];return s[0]/s[1]};
+ return g.length?g.sort((a,b)=>S.stars[a]-S.stars[b]||q(a)-q(b))[0]:l[0]}
+const gespielt=i=>S.spiele[i]||[];
+function planHeute(){const h=iso(),p=S.plan[h];if(p&&(p.x===S.exam||gespielt(h).length))return p.l;
+ const a=ansetzung(h),l=a.map(x=>x||topspiel(a));S.plan[h]={x:S.exam,l};save();return l}
+const planVon=i=>i===iso()?planHeute():i<iso()?(S.plan[i]?S.plan[i].l:[]):ansetzung(i);
+const ergVon=(i,id)=>gespielt(i).find(e=>e.id===id);
+const komplett=i=>{const l=planVon(i);return l.length>0&&l.every(id=>ergVon(i,id))};
+const naechste=()=>planHeute().find(id=>!ergVon(iso(),id));
+const ergT=e=>e.g===undefined?toreT(e.t):`<b class="d">${e.t} : ${e.g}</b>`;
+const toreT=n=>`${n} ${n===1?'Tor':'Tore'}`;
+function paarung(i,id,n,top){const s=id&&ST[id],e=id&&ergVon(i,id),h=i===iso(),dran=h&&id===naechste();
+ const in_=`<span class="em">${s?s.e:'❔'}</span><span class="tx"><b class="d">${s?s.g:'Topspiel'}</b><small>${s?`${id==='finale'?'Pokalspiel':top?'Topspiel':n+'. Spiel'} · ${tx(s.s)}`:'Flo sucht den Gegner am Spieltag aus'}</small></span><span class="erg">${e?`${ergT(e)}<br><i>${sterne(e.st)}</i>`:h?`<b class="${dran?'anpf':''}">Anpfiff</b>`:''}</span>`;
+ return h?`<button class="paar ${e?'fertig':''}" data-a="merk" data-v="${id}">${in_}</button>`:`<div class="paar ${e?'fertig':''}">${in_}</div>`}
+const paarungen=i=>{const l=planVon(i);return l.map((id,n)=>paarung(i,id,n+1,n===2)).join('')};
+function spieltagKarte(){const h=iso(),l=planHeute(),r=bisArbeit(),fe=komplett(h);let next=tagPlus(h,1),k=0;while(k++<9&&(frei(next)))next=tagPlus(next,1);
+ const kopf=r===0?'Das große Spiel':frei(h)?'Spielfrei':`${spieltag(h)}. Spieltag`;
+ const na=ansetzung(next)[0],vor=r===1?'Morgen ist das große Spiel. Du bist vorbereitet!':na?`Nächster Spieltag: ${datum(next,{weekday:'long'})} gegen ${ST[na].g} ${ST[na].e}`:'';
+ return `<div class="card sptag"><div class="kz"><h2>${kopf}</h2><span>${datum(h,{weekday:'short',day:'numeric',month:'short'})}</span></div>${paarungen(h)}${fe||!l.length?`<p class="abpf">${fe?'<b>Spieltag komplett!</b> ':r===0?'Heute zählt nur die Mathearbeit. ':'Heute hat die Mannschaft frei. '}${vor}</p>`:''}
+ <div class="zweik"><button class="btn hell" data-a="kalender"><span>📅 Kalender<small>${r>1?`noch ${r} Tage`:r===1?'noch 1 Tag':'alle Spieltage'}</small></span></button><button class="btn hell" data-a="tabelle"><span>🏆 Tabelle<small>${meineSpiele().length?`Platz ${platz()}`:'noch kein Spiel'}</small></span></button></div></div>`}
+let kalT='';
+function kalender(t){const h=iso(),s=saison();kalT=t||h;const mo=i=>tagPlus(i,-((new Date(i+'T12:00').getDay()+6)%7));
+ const ende=S.exam>=h?S.exam:tagPlus(h,13);let a=mo(s);if(tage(a,h)>27)a=tagPlus(mo(h),-14);let z=tagPlus(mo(ende),6);if(tage(a,z)>55)z=tagPlus(a,55);
+ let g='',monat='';for(let d=a;d<=z;d=tagPlus(d,1)){const l=planVon(d),sp=gespielt(d),ex=d===S.exam,c=[d===h?'heute':'',d===kalT?'aus':'',ex?'gross1':'',d<s||(d>ende)?'leer':'',komplett(d)?'voll':sp.length?'teil':'',d<h&&!sp.length?'alt':''].join(' ');
+  const m=d.slice(5,7)!==monat?datum(d,{month:'short'}).replace('.','')+' ':'';monat=d.slice(5,7);
+  const bild=ex?'🏆':komplett(d)?'✓':sp.length?`⚽${sp.reduce((x,e)=>x+e.t,0)}`:d<s||d>ende||d<h?'':frei(d)?'🎉':l.length?`<i class="${l[1]?'zwei':''}">${l.slice(0,2).map(x=>ST[x].e).join('')}</i>`:'';
+  g+=`<button class="${c}" data-a="kalender" data-v="${d}" ${d<s||d>ende?'disabled':''} aria-label="${datum(d)}${ex?', Mathearbeit':komplett(d)?', Spieltag komplett':''}"><small>${m}${+d.slice(8)}</small><b>${bild}</b></button>`}
+ const alle=Object.values(S.spiele).flat(),r=bisArbeit(),l=planVon(kalT),fr=gespielt(kalT).filter((e,n,q)=>!l.includes(e.id)||q.findIndex(y=>y.id===e.id)!==n);
+ const kopf=kalT===S.exam?'🏆 Das große Spiel: Mathearbeit':frei(kalT)&&!l.length?'🎉 Spielfrei':l.length?`${spieltag(kalT)}. Spieltag`:'Kein Spiel';
+ const text=kalT===S.exam?'Bis dahin ist deine Mannschaft topfit. Am Tag davor gibt es nur noch das Abschlusstraining.':frei(kalT)&&!l.length?'Feiertag! Die Mannschaft ruht sich aus. Freundschaftsspiele gehen trotzdem.':l.length?'':'An diesem Tag war Pause.';
+ zeig('kalender',kopfz('Spielkalender')+`<div class="card"><div class="bil"><div><b>${alle.length}</b>Spiele</div><div><b>${alle.reduce((x,e)=>x+e.t,0)}</b>Tore</div><div><b>${r>=0?r:'✓'}</b>${r>=0?(r===1?'Tag':'Tage')+' bis 🏆':'geschafft'}</div></div>
+ <div class="kal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span>${x}</span>`).join('')}${g}</div></div>
+ <div class="card"><h2>${kopf}</h2><p style="margin:2px 0 8px">${datum(kalT)}</p>${text?`<p>${text}</p>`:''}${paarungen(kalT)}${fr.length?`<h3 style="margin-top:12px">Freundschaftsspiele</h3>${fr.map(e=>{const x=ST[e.id]||EXTRA;return `<div class="paar fertig"><span class="em">${x.e}</span><span class="tx"><b class="d">${x.g}</b></span><span class="erg">${ergT(e)}</span></div>`}).join('')}`:''}</div>`)}
+
+let witz='';
+function home(){R=null;farben();const n=naechste(),h=iso(),t=bisArbeit();
+ const hallo=t===1?'Morgen ist die Arbeit. Ein lockeres Abschlusstraining, dann früh schlafen. Du bist vorbereitet!':t===0?'Heute ist dein großes Spiel. Denk an das Gramm-Trikot. Du packst das!':komplett(h)?'Starker Spieltag! Der Mannschaftsbus fährt nach Hause. Wer noch Lust hat, macht ein Freundschaftsspiel.':!n?'Heute ist spielfrei. Ein Freundschaftsspiel geht aber immer!':gespielt(h).length?`Weiter geht’s! Als Nächstes wartet ${ST[n].g} ${ST[n].e}.`:`Heute ist Spieltag! Zuerst geht es gegen ${ST[n].g} ${ST[n].e}.`;
+ zeig('home',`<div class="top"><h1 class="sp" style="font-size:25px">${esc(club().name)}</h1><span class="chip">🪙 ${S.coins}</span><button class="rund" data-a="ton" aria-label="Ton">${S.sound?'🔊':'🔇'}</button></div>
+ <button class="szene" data-a="witz" style="width:100%;padding:0" aria-label="Hantel antippen">${szene()}</button>
+ <div class="card">${witz?rede(hantel({mood:'froh',backe:3}),tx(witz)):rede(flo({zeig:1}),hallo)}</div>
+ ${spieltagKarte()}
+ <div class="menue"><button data-a="shop" data-v="stadion"><b>🏟️</b>Ausbauen</button><button data-a="shop" data-v="kopf"><b>🐹</b>Hantel</button><button data-a="album"><b>📒</b>Album</button><button data-a="look"><b>👕</b>Trikot</button></div>
+ ${S.mist.length>=3?`<button class="st" data-a="los" data-v="extra"><span class="em">🥷</span><span class="tx"><b class="d" style="font-size:20px">Extra-Training</b><small>${S.mist.length} knifflige Aufgaben noch mal versuchen</small></span></button>`:''}
+ <h2 class="zw">Alle Gegner</h2>
+ ${STN.map(s=>`<button class="st ${s.id===n?'next':''}" data-a="merk" data-v="${s.id}"><span class="em">${s.e}</span><span class="tx"><b class="d" style="font-size:20px">${s.n}</b><small>${tx(s.s)} · ${s.id==='finale'?'gegen '+s.g:LIGA[S.lvl[s.id]||1]}</small>${s.id===n?'<span class="tag">Dein nächstes Spiel</span>':s.w&&!S.stars[s.id]&&t>=0?'<span class="tag">Wichtig für die Arbeit</span>':''}</span><span class="ste" aria-label="${S.stars[s.id]||0} von 3 Sternen">${sterne(S.stars[s.id]||0)}</span></button>`).join('')}
+ <button class="btn hell w" data-a="buero">Trainerbüro (für Große)</button>`);witz=''}
+function merk(id){const s=ST[id];zeig('merk',kopfz(s.n)+`<div class="card">${rede(flo({zeig:1}),`<b>Kabinenansprache</b><br>Heute gegen ${s.g} ${s.e}`)}<ul class="m">${s.m.map(x=>`<li>${tx(x)}</li>`).join('')}</ul><div class="bsp">${tx(s.b)}</div><div style="display:flex;gap:10px"><button class="btn hell" data-a="vorles" data-v="${id}" aria-label="Vorlesen">🔈</button><button class="btn w" data-a="los" data-v="${id}">Anpfiff!</button></div></div>`)}
+
+/* ===== RUNDE ===== */
+let R=null,A=null,warte=0;
+const nach=(ms,f)=>{const m=R;warte=setTimeout(()=>{if(R===m)f()},ms)};
+function los(id){clearTimeout(warte);let t;
+ if(id==='extra')t=mix(S.mist).slice(0,S.len).map(m=>({...m.t,alt:1}));
+ else{t=runde(id,S.len,S.lvl);const alt=mix(S.mist.filter(m=>id==='finale'||m.t.st===id)).slice(0,Math.floor(S.len/4));alt.forEach((m,i)=>{t[2+i*3]={...m.t,alt:1}})}
+ R={id,s:id==='extra'?EXTRA:ST[id],t,i:0,basis:t.length,erg:[],tore:[],geg:[],serie:0,muenz:0,redo:[],nach:false,typ:{}};SND.pfiff();aufgabe()}
+function leiste(){const g=Math.ceil(R.basis/3);return `<div class="top"><button class="rund" data-a="home" aria-label="Zur Übersicht">✕</button><div class="tafel"><span>${esc(club().name)}</span><b>${standT().join(' : ')}</b><span>${R.s.e} ${R.s.g}</span></div></div>
+ <div class="angriff">${R.nach?`<div class="a">Nachspielzeit: noch ${R.t.length-R.i}</div>`:Array.from({length:g},(_,k)=>`<div class="a">${[0,1,2].filter(j=>k*3+j<R.basis).map(j=>{const n=k*3+j;return `<i class="${n<R.erg.length?(R.erg[n]?'ok':'hm'):n===R.i?'nx':''}"></i>`}).join('')}<span class="t ${R.tore[k]?'go':''}">🥅</span></div>`).join('')}</div>`}
+const steinH=(g,tag='span',at='')=>tag==='span'?`<span class="sts">${steinSpieler(g)}</span>`:`<button ${at} aria-label="${g===1000?'1 kg':g+' g'}">${steinSpieler(g)}</button>`;
+function bild(v){if(!v)return'';if(v.t==='steine')return `<div class="steine">${v.s.map(x=>steinH(x)).join('')}</div>`;
+ if(v.t==='balken'){const n=Math.ceil(v.g/1000);return Array.from({length:n},(_,i)=>`<div class="balken" role="img" aria-label="Kilo-Balken">${[1,2,3,4].map(q=>`<i class="${v.g>=i*1000+q*250?'v':''}"></i>`).join('')}</div>`).join('')+`<p class="hinweis">Ein ganzes Feld ist 1 kg. Jede Halbzeit hat 500 g.</p>`}
+ const s=a=>`<div class="schale ${a.filter(x=>typeof x==='string').length>3?'viel':''}">${a.map(x=>typeof x==='string'?`<span class="e">${x}</span>`:steinH(x)).join('')}</div>`;return `<div class="waage">${s(v.l)}${s(v.r)}<div class="fuss"><span>⚽</span></div></div>`}
+const tasten=(komma,ok='Schuss!')=>`<div class="tasten">${['1','2','3','⌫','4','5','6',',','7','8','9','0'].map(x=>`<button data-a="taste" data-v="${x}" ${x===','&&!komma?'disabled':''} aria-label="${x==='⌫'?'löschen':x===','?'Komma':x}">${x}</button>`).join('')}</div><button class="btn w" data-a="pruef">Prüfen</button>`;
+function aufgabe(){const t=R.t[R.i];A={t,v:0,fertig:false,akt:0};
+ if(t.k==='num')A.w=t.f.map(()=>'');
+ if(t.k==='feld'){A.w=['','','','',''];A.akt=1}
+ if(t.k==='mc'&&!A.o)A.o=mix(t.o.map((x,i)=>({x,i})));
+ if(t.k==='ord')A.w=[];if(t.k==='trio')A.w=[];
+ if(t.k==='pack'){A.regal=[1000,...REST];A.w=[]}
+ malen();if(S.auto)vorlesen()}
+const vorlesen=()=>{const t=A.t;sag(t.q+(t.k==='cmp'?` ${t.A} oder ${t.B}`:'')+(t.k==='mc'?' '+A.o.map(o=>o.x).join(', oder '):''))};
+function malen(rueck=''){const t=A.t;let h='';
+ const fo=t.k==='num'&&FORMEL.test(t.q)?tafelBild(t):null;
+ if(t.k==='num')h=fo&&fo.ein?`${fo.h}${A.fertig?'':tasten(t.f[0].u==='kg')}`:(fo?fo.h:'')+`<div class="felder">${t.f.map((f,i)=>`<div class="feld">${f.l?`<span style="font-size:18px">${f.l}</span>`:''}<button data-a="fak" data-v="${i}" class="${i===A.akt&&!A.fertig?'on':''} ${A.fertig?'gut':''}" aria-label="Antwort ${f.u}">${A.fertig?(f.u==='€'?f.a.toFixed(2):f.u==='kg'&&!Number.isInteger(f.a)?f.a.toFixed(3):tsd(f.a)).replace('.',','):A.w[i]||'&nbsp;'}</button>${f.u}</div>`).join('')}</div>${A.fertig?'':tasten(t.f.some(f=>f.u==='kg'&&!t.ganz&&!/ kg [+−]/.test(t.q)||f.u==='€'))}`;
+ if(t.k==='feld'){const w=A.fertig?String(Math.floor(t.g/1000)).padStart(2,' ').split('').concat(String(t.g%1000).padStart(3,'0').split('')):A.w,b=i=>`<button data-a="fak" data-v="${i}" class="${i===A.akt&&!A.fertig?'on':''}" aria-label="Feld ${i+1}">${w[i]!==' '&&w[i]!==''?trikot(w[i],'an'):''}</button>`;
+  h=`<div class="platz"><div class="l">kg</div><div></div><div class="l">g</div><div class="h">${b(0)}${b(1)}</div><div class="m"></div><div class="h">${b(2)}${b(3)}${b(4)}</div></div>${A.fertig?'':tasten(false)}`}
+ if(t.k==='mc')h=`<div class="torw"><div class="antw ${t.o.length>3?'zwei':''}">${A.o.map((o,i)=>`<button data-a="wahl" data-v="${i}" class="${A.fertig&&o.i===0?'gut':A.falsch===i?'schl':''}">${tx(o.x)}</button>`).join('')}</div></div>`;
+ if(t.k==='cmp')h=`<div class="cmp">${A.fertig?trikot(G(t.ga),'gramm'):trikot(tx(t.A),'an')}<div class="k">${A.fertig?esc(t.a):'?'}</div>${A.fertig?trikot(G(t.gb),'gramm'):trikot(tx(t.B),'gast')}</div><div class="antw drei">${['<','=','>'].map(x=>`<button data-a="wahl" data-v="${esc(x)}" class="${A.fertig&&x===t.a?'gut':A.falsch===x?'schl':''}" aria-label="${{'<':'kleiner','=':'gleich','>':'größer'}[x]}">${esc(x)}</button>`).join('')}</div>`;
+ if(t.k==='var')h=`<div class="var"><b>VIDEOBEWEIS</b><div>${hantel({wear:{...S.wear,augen:'a-var'}})}</div></div><div class="antw zwei">${[['1','✅ Tor zählt'],['0','❌ Kein Tor']].map(([v,n])=>`<button data-a="wahl" data-v="${v}" class="${A.fertig&&(v==='1')===t.ok?'gut':A.falsch===v?'schl':''}">${n}</button>`).join('')}</div>`;
+ if(t.k==='ord'){const c=A.fertig?t.c.slice().sort((a,b)=>a.g-b.g):A.w.map(i=>t.c[i]);h=`<div class="reihe">${t.c.map((_,i)=>c[i]?`<button class="voll" data-a="raus" data-v="${i}">${tx(c[i].t)}</button>`:`<div>${i+1}</div>`).join('')}</div>${A.fertig?'':`<div class="karten">${t.c.map((x,i)=>`<button data-a="karte" data-v="${i}" class="${A.w.includes(i)?'weg':''}">${trikot(tx(x.t)+(A.v&&x.t!==G(x.g)?`<small>= ${G(x.g)}</small>`:''),A.v?'gramm':'an')}</button>`).join('')}</div><button class="btn w" style="margin-top:12px" data-a="pruef" ${A.w.length<t.c.length?'disabled':''}>Prüfen</button>`}`}
+ if(t.k==='trio')h=`<div class="karten">${t.c.map((x,i)=>`<button data-a="karte" data-v="${i}" class="${A.fertig&&x.ok?'okay':''}" aria-pressed="${A.w.includes(i)}">${trikot(tx(x.t),A.fertig&&x.ok?'richtig':A.w.includes(i)?'an gew':'')}</button>`).join('')}</div>${A.fertig?'':`<button class="btn w" style="margin-top:12px" data-a="pruef" ${A.w.length<3?'disabled':''}>Prüfen</button>`}`;
+ if(t.k==='pack'){const s=A.w.map(i=>A.regal[i]),su=summe(s),zeigS=(S.lvl[t.st]||1)<2||A.v;h=`<div class="pfanne" aria-label="Waage">${A.fertig&&A.loes?steine(t.g).map(x=>steinH(x)).join(''):A.w.map(i=>steinH(A.regal[i],'b',`data-a="runter" data-v="${i}"`)).join('')}</div><p class="hinweis">${A.fertig?G(t.g):zeigS?`Auf der Waage: <b>${G(su)}</b>`:s.length?`${s.length} ${s.length>1?'Steine':'Stein'} auf der Waage`:'Noch steht niemand auf der Waage.'}</p>${A.fertig?'':`<p class="bank">Ersatzbank: Tippe an, wer auf die Waage soll.</p><div class="regal">${A.regal.map((g,i)=>steinH(g,'b',`data-a="drauf" data-v="${i}" class="${A.w.includes(i)?'weg':''}"`)).join('')}</div><button class="btn w" style="margin-top:12px" data-a="pruef" ${s.length?'':'disabled'}>Prüfen</button>`}`}
+ zeig0(`${leiste()}<div class="card"><div class="frage ${t.q.length>70?'lang':''}"><div class="q">${fo?fo.titel:tx(t.q)}</div><button class="ohr" data-a="hoer" aria-label="Vorlesen">🔈</button></div>${t.k==='num'&&!fo?szeneText(t):''}${bild(t.vis)}${h}</div>${rueck}`)}
+const zeig0=h=>{const y=scrollY,neu=!$('#spiel').classList.contains('on');zeig('spiel',h);if(!neu)scrollTo(0,A&&A.neu?0:y);if(A)A.neu=false};
+const zahl=s=>s===''||s===','?NaN:parseFloat(s.replace(',','.'));
+const gleich=(a,b)=>Math.abs(a-b)<1e-9;
+function diagnose(t){ // sagt genau, was schon stimmt
+ if(t.k==='feld'){const l=Math.floor(t.g/1000),li=+(A.w[0]+A.w[1]||0),re=A.w.slice(2).join('');if(li===l&&re.length<3)return'Die Kilos stimmen! Rechts müssen aber alle drei Plätze besetzt sein. Wer fehlt, wird durch 0 ersetzt.';if(li===l)return`Die Kilos stimmen! Schau noch mal auf die Gramm: Wo muss die 0 hin?`;return t.tip}
+ const x=A.w.map(zahl);
+ if(t.f.length>1){const r=t.f.map((f,i)=>gleich(x[i],f.a));if(r.some(Boolean)&&!r.every(Boolean)){const i=r.indexOf(true),j=r.indexOf(false),n=k=>t.f[k].l||t.f[k].u;return `${n(i)} stimmt schon! Schau noch mal auf ${n(j)}. ${t.tip}`}return t.tip}
+ const f=t.f[0],g=x[0];if(t.falle!==undefined&&gleich(g,t.falle))return t.falleT;
+ if(f.u==='g'&&f.a>=1000&&(gleich(g,f.a%1000)))return'Da sitzt noch ein Kilo auf der Bank! 1 kg sind 1000 g. Die gehören dazu.';
+ if(f.u==='g'&&t.vis&&t.vis.t==='waage'&&t.vis.r[0]===1000&&t.art==='knapp')return'Mach aus 1 kg zuerst 1000 g. Dann zieh ab, was links dabei steht.';
+ if(f.u==='kg'&&!Number.isInteger(f.a)&&Math.floor(g)===Math.floor(f.a))return'Die Kilos stimmen! Rechts vom Komma müssen drei Ziffern stehen. Fehlt vielleicht eine 0?';
+ if(f.u==='kg'&&gleich(g,f.a*1000)&&f.a<100)return'Das ist die Zahl in Gramm. Setz jetzt noch das Komma als Mittellinie.';
+ return t.tip}
+function pruefen(){if(A.fertig)return;const t=A.t;let ok,tip=t.tip;
+ if(t.k==='num'){if(A.w.some(w=>isNaN(zahl(w)))){A.akt=A.w.findIndex(w=>isNaN(zahl(w)));return malen()}ok=t.f.every((f,i)=>gleich(zahl(A.w[i]),f.a));if(!ok)tip=diagnose(t)}
+ else if(t.k==='feld'){if(A.w.every(w=>w===''))return;const kg=A.w[0]+A.w[1],voll=A.w.slice(2).every(w=>w!=='');ok=voll&&kg!==''&&A.w[1]!==''&&+(kg+A.w.slice(2).join(''))===t.g;if(!ok)tip=voll&&kg===''?'Rechts passt es. Keine Kilos? Dann steht links eine 0.':diagnose(t);if(voll&&kg===''&&+A.w.slice(2).join('')!==t.g)tip=t.tip}
+ else if(t.k==='ord')ok=A.w.every((x,i)=>!i||t.c[A.w[i-1]].g<=t.c[x].g);
+ else if(t.k==='trio'){ok=A.w.every(i=>t.c[i].ok);if(!ok){const n=A.w.filter(i=>t.c[i].ok).length;tip=(n===2?'Zwei davon passen schon zusammen! ':'')+t.tip}}
+ else if(t.k==='pack'){const su=summe(A.w.map(i=>A.regal[i]));ok=su===t.g&&(!t.min||A.w.length===t.min);if(!ok)tip=su===t.g?`Das Gewicht stimmt! Es geht aber mit ${t.min} statt ${A.w.length} Steinen. ${t.tip}`:`Auf der Waage sind ${G(su)}. ${su<t.g?`Es fehlen noch ${G(t.g-su)}.`:`Das sind ${G(su-t.g)} zu viel.`}`}
+ ok?richtig():daneben(tip)}
+function wahl(v){if(A.fertig)return;const t=A.t;const ok=t.k==='mc'?A.o[+v].i===0:t.k==='cmp'?v===t.a:(v==='1')===t.ok;if(!ok)A.falsch=t.k==='mc'?+v:v;if(ok&&t.k==='var')S.varOk++;ok?richtig():loesung()}
+function merke(t,falsch){const id=t.q+(t.A||'')+(t.B||'')+JSON.stringify(t.c||t.o||t.vis||''),i=S.mist.findIndex(m=>m.id===id);
+ if(falsch){if(i<0){const{alt,...r0}=t;S.mist.push({id,t:r0,n:2});if(S.mist.length>40)S.mist.shift()}else S.mist[i].n=2}else if(i>=0&&--S.mist[i].n<=0)S.mist.splice(i,1)}
+function zaehl(ok){const t=A.t;if(R.nach){merke(t,!ok);return}
+ R.erg.push(ok);const s=S.stat[t.st]=S.stat[t.st]||[0,0];s[1]++;if(ok)s[0]++;if(!ok)R.redo.push(t);if(ok?t.alt:true)merke(t,!ok)}
+function richtig(){const erst=A.v===0;A.fertig=true;zaehl(erst);let p=1;R.serie=erst?R.serie+1:0;if(R.serie&&R.serie%3===0)p++;S.coins+=p;R.muenz+=p;save();SND.ok();
+ const b=Math.min(3,R.erg.slice(Math.floor((R.erg.length-1)/3)*3).filter(Boolean).length);
+ malen(`<div class="rueck g" role="status">${rede(hantel({mood:'froh',backe:b}).replace('class="fig"','class="fig hops"'),`<b>${pick(LOB)}</b> +${p} 🪙${p>1?' Dreierserie!':''}`)}</div>`);blick();nach(1150,weiter)}
+function daneben(tip){A.v++;SND.hm();if(A.v>=(A.t.k==='pack'?3:2))return loesung();if(A.t.k==='ord')A.w=[];
+ malen(`<div class="rueck t" role="status">${rede(flo({zeig:1}),`<b>${pick(TROST)}</b> ${tx(tip)}`)}</div>`);blick()}
+function loesung(){A.fertig=true;A.loes=true;zaehl(false);R.serie=0;save();SND.hm();
+ malen(`<div class="rueck" role="status">${rede(flo({zeig:1}),`<b>${pick(TROST)}</b> So geht es: ${tx(A.t.why)}`)}<button class="btn w" style="margin-top:8px" data-a="weiter">Weiter</button></div>`);blick()}
+const blick=()=>{const e=$('.rueck');if(e)e.scrollIntoView({block:'nearest'})};
+function weiter(){clearTimeout(warte);R.i++;if(!R.nach&&(R.i%3===0||R.i===R.basis))return schuss();fort()}
+function fort(){if(!R.nach&&R.i>=R.basis){if(R.redo.length){R.nach=true;R.t=R.redo.map(t=>({...t}));R.i=0}else return jubelpause()}else if(R.nach&&R.i>=R.t.length)return jubelpause();
+ aufgabe();scrollTo(0,0)}
+
+/* ===== TORSCHUSS ===== */
+// Torwart, Stärke n = 0 bis 8. Er lernt mit: nach jedem Tor eins stärker, nach jedem gehaltenen Ball eins schwächer.
+// v Tempo, amp Laufweg, weit Hechtsprung, lauf Zuschlag in Laufrichtung (gegen die Laufrichtung kommt er kürzer), breit Arme, ecke Seite, die er sich gemerkt hat
+const TW=(n,gold,ecke=0)=>{n=Math.max(0,n-(gold?2:0));return{v:2.7+.3*n,amp:22-1.2*n,weit:22+2*n,lauf:7,breit:12,mitte:50+(n>2?3*ecke:0),hoch:n>4?2:4}};
+const twPhase=(t,k)=>t*k.v+.9*Math.sin(t*1.1);
+const twPos=(t,k)=>k.mitte+k.amp*Math.sin(twPhase(t,k));
+const twRicht=(t,k)=>Math.cos(twPhase(t,k));
+const twZiel=(g,x,k,ri=0)=>{const w=k.weit+k.lauf*ri*Math.sign(x-g);return g+Math.max(-w,Math.min(w,x-g))};
+const twHaelt=(g,x,y,k)=>Math.abs(x-g)<k.breit-(y<27?k.hoch:0);
+function schuss(){fansLaden();const a=R.erg.slice(-(R.basis%3&&R.i===R.basis?R.basis%3:3)),gold=a.every(Boolean),k=Math.ceil(R.i/3)-1,ball=(WI[S.ball]||WI['b-std']).e,n=S.tw;A=null;
+ zeig('spiel',`${leiste()}<div id="tor" role="button" tabindex="0" aria-label="Tippe ins Tor, wohin du schießen willst">${torBild()}<div id="tw">${R.s.e}</div><div id="ba" style="left:50%;top:86%;${gold?'filter:drop-shadow(0 0 10px #ffc53d) drop-shadow(0 0 4px #ffc53d)':''}">${ball}</div></div>
+ <div class="card" style="margin-top:12px" id="sinfo">${rede(hantel({mood:'froh',backe:3}),gold?'<b>Goldener Ball!</b> Alle drei beim ersten Mal. Er blendet den Torwart, der wird langsamer. Schieß gegen seine Laufrichtung!':`<b>Schuss!</b> ${n>=6?'Der Torwart ist heute in Topform.':n<=2?'Der Torwart wirkt müde. Deine Chance!':'Der Torwart hat dich beobachtet.'} ${pick(['Schieß gegen seine Laufrichtung!','Warte, bis er in die andere Ecke läuft.','Er merkt sich deine letzte Ecke. Überrasch ihn!'])}`)}</div>`);
+ const tor=$('#tor'),tw=$('#tw'),t0=performance.now(),tk=TW(n,gold,S.ecke),m=R;let zu=false,sp=null;
+ const pos=t=>twPos((t-t0)/1000,tk);
+ (function lauf(t){if(R!==m||zu==='ende'||!tw.isConnected)return;if(sp){const p=Math.min(1,(t-sp.z)/sp.D);tw.style.left=sp.g0+(sp.g1-sp.g0)*p+'%';tw.style.top=43-Math.sin(p*Math.PI/2)*(sp.y<34?9:0)+'%';tw.style.transform=`translate(-50%,-50%) rotate(${Math.sign(sp.g1-sp.g0)*28*p}deg)`}else{tw.style.left=pos(t)+'%';tw.style.top='43%'}requestAnimationFrame(lauf)})(t0);
+ const ab=(x,y)=>{if(zu)return;zu=true;SND.kick();const b=$('#ba'),z=performance.now(),D=430,g0=pos(z),g=twZiel(g0,x,tk,twRicht((z-t0)/1000,tk));sp={z,D,g0,g1:g,y};
+  const ende=()=>{if(R!==m)return;zu='ende';tw.style.left=g+'%';const drin=x>14.5&&x<85.5&&y>17&&y<59,halt=twHaelt(g,x,y,tk),ok=drin&&!halt,pfosten=!drin&&x>11&&x<89&&y>13&&y<62;R.tore[k]=ok;S.tw=Math.max(0,Math.min(7,S.tw+(ok?1:-1)));S.ecke=Math.sign(x-50);
+   if(ok){S.goals++;S.coins++;R.muenz++;SND.tor();fansRufen('tor')}else fansRufen('ohh');tor.classList.add(ok?'jubel':'ohh');save();standNeu();
+   tor.insertAdjacentHTML('beforeend',`<div class="ruf">${ok?'TOOOR!':drin?'Gehalten!':pfosten?'Pfosten!':'Daneben!'}</div>`);
+   $('#sinfo').innerHTML=rede(hantel({mood:ok?'froh':'hm',backe:ok?3:0}),ok?pick(['<b>+1 🪙</b> Ich habe vor Freude einen Keks verschluckt!','<b>+1 🪙</b> Das Netz wackelt immer noch!','<b>+1 🪙</b> Genau in den Winkel, wo ich schlafe!']):pick(['Halb so wild. Der nächste sitzt!','Der Torwart hatte Klebstoff an den Pfoten. Bestimmt!','Der Ball wollte lieber zum Kiosk.']))+'<button class="btn w" style="margin-top:10px" data-a="abwehr">Ab ins eigene Tor! 🧤</button>'};
+  (function fl(){if(R!==m)return;const p=Math.min(1,(performance.now()-z)/D);b.style.left=50+(x-50)*p+'%';b.style.top=86+(y-86)*p-Math.sin(p*Math.PI)*8+'%';b.style.transform=`translate(-50%,-50%) scale(${1-.45*p}) rotate(${p*400}deg)`;p<1?requestAnimationFrame(fl):ende()})()};
+ tor.addEventListener('pointerdown',e=>{const q=tor.getBoundingClientRect();ab((e.clientX-q.left)/q.width*100,(e.clientY-q.top)/q.height*100)});
+ tor.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ab(pos(performance.now())>50?19:81,30)}})}
+
+/* ===== SELBST IM TOR ===== */
+// Schützenstärke n = 0 bis 8, lernt mit: gehalten = 1 stärker, Gegentor = 2 schwächer. So hält Louis auf Dauer etwa zwei von drei Bällen.
+// T Flugzeit in ms (nach drei richtigen Aufgaben ist der Gegner müde und schießt langsamer), H Dauer des Hechtsprungs
+const GK=(n,gold)=>({T:1150-85*n+(gold?100:0),H:230});
+const gkStand=(tipp,T,H,x,y)=>{const p=tipp===null?0:Math.max(0,Math.min(1,(T-tipp)/H));return[50+(x-50)*p,43+(y-43)*p]};
+const gkHaelt=(gx,gy,x,y)=>Math.abs(gx-x)<14&&Math.abs(gy-y)<17;
+const standT=()=>[R.tore.filter(Boolean).length,R.geg.filter(Boolean).length];
+const standNeu=()=>{const b=$('.tafel b');if(b){b.textContent=standT().join(' : ');b.classList.remove('hops');void b.offsetWidth;b.classList.add('hops')}};
+const tafelGross=(t,g,s)=>`<div class="anz"><span>${esc(club().name)}</span><b>${t} : ${g}</b><span>${s.g} ${s.e}</span></div>`;
+function abwehr(){fansStill();const a=R.erg.slice(-(R.basis%3&&R.i===R.basis?R.basis%3:3)),gold=a.every(Boolean),k=Math.ceil(R.i/3)-1,m=R,{T,H}=GK(S.gk,gold),neu=!S.gkDa,s=R.s;A=null;
+ zeig('spiel',`${leiste()}<div id="tor" class="mein" role="button" tabindex="0" aria-label="Du bist im Tor. Tippe dahin, wo der Ball hinfliegt.">${torBild()}<div id="gk">${hantel({mood:'froh'})}<i>🧤</i><i>🧤</i></div><div id="ba" style="left:50%;top:84%">${(WI[S.ball]||WI['b-std']).e}</div><div id="sz">${s.e}</div></div>
+ <div class="card" style="margin-top:12px" id="sinfo">${rede(flo({zeig:1}),`<b>Jetzt bist du im Tor!</b> ${neu?`${s.g} schießt. Warte, bis der Ball fliegt. Dann tippe schnell dahin, wo er hinfliegt!`:gold?'Drei richtige Aufgaben haben den Gegner müde gemacht. Sein Schuss ist langsamer!':'Tippe dahin, wo der Ball hinfliegt!'}`)}${neu?'<button class="btn w" style="margin-top:10px" id="bereit">Bereit!</button>':''}</div>`);
+ const tor=$('#tor'),gk=$('#gk'),ba=$('#ba'),sz=$('#sz'),x=pick([-1,1])*(8+Math.random()*24)+50,y=24+Math.random()*28,L=1100+Math.random()*1300,fi=Math.random()*6;let t0=0,tipp=null,zx=50,zy=43,aus=false;
+ const ende=()=>{aus=true;const[gx,gy]=gkStand(tipp,T,H,zx,zy),halt=gkHaelt(gx,gy,x,y);R.geg[k]=!halt;S.gkDa=1;S.gk=Math.max(0,Math.min(8,S.gk+(halt?1:-2)));
+  if(halt){S.coins++;R.muenz++;S.saves++;SND.tor();fansRufen('tor');ba.style.left=gx+'%';ba.style.top=gy+'%'}else fansRufen('ohh');save();standNeu();tor.classList.add(halt?'jubel':'ohh');
+  tor.insertAdjacentHTML('beforeend',`<div class="ruf">${halt?'GEHALTEN!':'Gegentor!'}</div>`);
+  $('#sinfo').innerHTML=tafelGross(...standT(),s)+rede(hantel({mood:halt?'froh':'hm',backe:halt?3:0}),halt?pick(['<b>+1 🪙</b> Den hätte nicht mal ein Krake gehalten!','<b>+1 🪙</b> Meine Backen waren im Weg. Volle Absicht!','<b>+1 🪙</b> Der Ball klebt an dir wie Nussmus!']):pick(['Den hätte keiner gehalten. Den nächsten kriegst du!','Ich habe geblinzelt. Weiter geht’s!','Mund abputzen, weiterspielen!']))+'<button class="btn w" style="margin-top:10px" data-a="fort">Weiter geht’s</button>'};
+ const lauf=()=>{if(R!==m||aus||!tor.isConnected)return;const t=performance.now()-t0;
+  if(t<L){const p=t/L;sz.style.left=30+Math.sin(t/170+fi)*4*(1-p)+13*p*p+'%';sz.style.top=88-3*p-Math.abs(Math.sin(t/110))*2+'%'}
+  else{const f=Math.min(T,t-L),p=f/T;if(!sz.dataset.los){sz.dataset.los=1;SND.kick()}ba.style.left=50+(x-50)*p+'%';ba.style.top=84+(y-84)*p-Math.sin(p*Math.PI)*5+'%';ba.style.transform=`translate(-50%,-50%) scale(${1-.45*p}) rotate(${p*500}deg)`;
+   const[gx,gy]=gkStand(tipp,f,H,zx,zy),q=tipp===null?0:Math.min(1,(f-tipp)/H);gk.style.left=gx+'%';gk.style.top=gy+'%';gk.style.transform=`translate(-50%,-50%) rotate(${Math.max(-1,Math.min(1,(zx-50)/22))*62*q}deg)`;if(p>=1)return ende()}
+  requestAnimationFrame(lauf)};
+ const start=()=>{t0=performance.now();lauf()},hecht=(a,b)=>{const f=performance.now()-t0-L;if(!t0||aus||tipp!==null||f<0)return;tipp=f;zx=Math.max(17,Math.min(83,a));zy=Math.max(22,Math.min(54,b))};
+ tor.addEventListener('pointerdown',e=>{const q=tor.getBoundingClientRect();hecht((e.clientX-q.left)/q.width*100,(e.clientY-q.top)/q.height*100)});
+ tor.addEventListener('keydown',e=>{const z={ArrowLeft:28,ArrowRight:72,ArrowUp:50}[e.key];if(z){e.preventDefault();hecht(z,38)}});
+ if(neu)$('#bereit').addEventListener('click',e=>{e.target.remove();tor.scrollIntoView({block:'nearest'});start()});else start()}
+
+/* ===== TURNIER ===== */
+// Jedes Spiel aus dem Spielplan ist eine Runde für alle zehn Mannschaften. Der Gegner bekommt das echte Ergebnis,
+// die anderen acht spielen unter sich. Ihre Ergebnisse folgen fest aus der Rundennummer und werden nicht gespeichert.
+// Freundschaftsspiele und Extra-Training zählen nicht. Nach der Mathearbeit beginnt ein neues Turnier.
+const KRAFT={waage:.18,bus:.26,kilo:.34,halb:.4,komma:.44,ordnung:.47,duell:.5,tasche:.53,finale:.6};
+const zufall=n=>{let a=(n+1)*2654435761>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+function meineSpiele(neu=iso()>S.exam){const o=[];for(const d of Object.keys(S.spiele).sort()){if((d>S.exam)!==neu)continue;const l=S.plan[d]?S.plan[d].l:[],da=[];for(const e of S.spiele[d])if(l.includes(e.id)&&!da.includes(e.id)){da.push(e.id);if(e.g!==undefined)o.push({...e,d})}}return o}
+function runde10(sp,i,neu){const z=zufall(i+(neu?500:0)+1000*(+String(S.saison||0).replace(/\D/g,'')%997)),l=Object.keys(KRAFT).filter(x=>x!==sp.id);for(let j=l.length-1;j>0;j--){const q=Math.floor(z()*(j+1));[l[j],l[q]]=[l[q],l[j]]}
+ const tore=x=>[0,1,2,3].filter(()=>z()<KRAFT[x]).length,o=[['ich',sp.t,sp.g,sp.id]];for(let j=0;j<8;j+=2)o.push([l[j],tore(l[j]),tore(l[j+1]),l[j+1]]);return o}
+function rangliste(neu=iso()>S.exam,weg=0){const T=Object.fromEntries(['ich',...Object.keys(KRAFT)].map(id=>[id,{id,sp:0,t:0,g:0,p:0}])),m=meineSpiele(neu),n=m.length-weg;
+ for(let i=0;i<n;i++)for(const[a,x,y,b]of runde10(m[i],i,neu))for(const[k,u,v]of[[a,x,y],[b,y,x]]){const w=T[k];w.sp++;w.t+=u;w.g+=v;w.p+=u>v?3:u===v?1:0}
+ return Object.values(T).sort((a,b)=>b.p-a.p||(b.t-b.g)-(a.t-a.g)||b.t-a.t||(a.id==='ich'?-1:b.id==='ich'?1:a.id<b.id?-1:1))}
+const platz=(neu,weg)=>rangliste(neu,weg).findIndex(x=>x.id==='ich')+1;
+const medaille=n=>['','🥇','🥈','🥉'][n]||'';
+const teamN=id=>id==='ich'?esc(club().name):ST[id].g,teamE=id=>id==='ich'?'🐹':ST[id].e;
+function tabelle(){const neu=iso()>S.exam,m=meineSpiele(neu),r=rangliste(neu),alt=m.length>1?rangliste(neu,1).map(x=>x.id):null,p=platz(neu),letzte=m.length?runde10(m[m.length-1],m.length-1,neu).slice(1):[],tag=bisArbeit(),alteS=neu&&meineSpiele(false).length?platz(false):0;
+ const spr=!m.length?'Noch steht alles auf null. Das erste Spiel aus deinem Spielplan bringt dich in die Tabelle!':tag===0?`Turnier beendet: Du bist auf <b>Platz ${p}</b>! ${medaille(p)}`:p===1?'<b>Tabellenführer!</b> Alle jagen dich. Schön weiter rechnen!':(()=>{const v=r[p-2],d=v.p-r[p-1].p;return `<b>Platz ${p}!</b> ${d?`Noch ${d} ${d===1?'Punkt':'Punkte'} bis zu ${teamN(v.id)}.`:`Punktgleich mit ${teamN(v.id)}. Ein Tor kann alles drehen!`}`})();
+ zeig('tabelle',kopfz('Turnier')+`<div class="card">${rede(flo({zeig:1,mood:'froh'}),spr)}</div>
+ <div class="card"><h2>Kilo-Cup</h2><table class="rang"><thead><tr><th>Platz</th><th>Mannschaft</th><th>Spiele</th><th>Tore</th><th>Pkt</th></tr></thead><tbody>${r.map((x,i)=>{const v=alt?alt.indexOf(x.id)-i:0;return `<tr class="${x.id==='ich'?'ich':''}"><td>${m.length?i+1:'–'}<i class="${v>0?'auf':'ab'}">${v>0?'▲':v<0?'▼':''}</i></td><td><span>${teamE(x.id)} ${teamN(x.id)}</span></td><td>${x.sp}</td><td>${x.t}:${x.g}</td><td><b>${x.p}</b></td></tr>`}).join('')}</tbody></table><p class="hinweis">Sieg 3 Punkte, Unentschieden 1 Punkt. Es zählen die Spiele aus dem Spielplan.</p>${alteS?`<p class="hinweis">Dein letztes Turnier: Platz ${alteS} ${medaille(alteS)}</p>`:''}</div>
+ ${m.length?`<div class="card"><h2>Deine Ergebnisse</h2>${m.slice().reverse().slice(0,8).map(e=>`<div class="erz ${e.t>e.g?'sieg':''}"><small>${datum(e.d,{day:'numeric',month:'numeric'})}</small><span>${ST[e.id].e} ${ST[e.id].g}</span><b>${e.t} : ${e.g}</b></div>`).join('')}</div>
+ <div class="card"><h2>Auf den anderen Plätzen</h2>${letzte.map(([a,x,y,b])=>`<div class="erz zwei"><span>${teamN(a)} ${teamE(a)}</span><b>${x} : ${y}</b><span>${teamE(b)} ${teamN(b)}</span></div>`).join('')}</div>`:''}`)}
+
+/* ===== ENDE DER RUNDE ===== */
+function jubelpause(){let n=8;const m=R;zeig('spiel',`<div class="card mitte"><h2>Abpfiff! Jubelpause</h2><div style="width:170px;margin:8px auto">${hantel({mood:'froh',backe:2})}</div><p style="font-size:22px;font-weight:700">${pick(JUBEL)}</p><div class="gross" id="z">8</div><button class="btn hell" data-a="ergebnis">Fertig</button></div>`);SND.pfiff();
+ const iv=setInterval(()=>{if(R!==m||!$('#z')){clearInterval(iv);return}if(--n<=0){clearInterval(iv);ergebnis()}else $('#z').textContent=n},1000)}
+function ergebnis(){if(!R||R.aus)return;R.aus=true;const ok=R.erg.filter(Boolean).length,n=R.erg.length,f=n-ok,st=f<=1||f/n<=.1?3:f/n<=.3?2:1,id=R.id,neu=[];
+ S.coins+=3;R.muenz+=3;S.rounds++;const h=iso();if(S.day!==h){const g=new Date();g.setDate(g.getDate()-1);S.tage=S.day===iso(g)?S.tage+1:1;S.best=Math.max(S.best,S.tage);S.day=h;S.dayN=0}S.dayN++;
+ const vorher=komplett(h),mv=meineSpiele().length,[T0,G1]=standT(),pv=platz();planHeute();(S.spiele[h]=S.spiele[h]||[]).push({id,t:T0,g:G1,st});const voll=!vorher&&komplett(h),dran=naechste(),pn=platz(),zaehlt=meineSpiele().length>mv;if(voll){S.coins+=5;R.muenz+=5}
+ let auf='',karte='';
+ if(id!=='extra'){S.stars[id]=Math.max(S.stars[id]||0,st);if(!S.cards.includes(id)){S.cards.push(id);karte=ST[id].f}
+  if(id!=='finale'){const q=ok/n,l=S.lvl[id]||1;S.pkt[id]=q>=.8?(S.pkt[id]||0)+(ok===n?2:1):0;if(S.pkt[id]>=2&&l<3){S.lvl[id]=l+1;S.pkt[id]=0;auf=`Aufstieg! „${ST[id].n}“ spielst du jetzt in der ${LIGA[l+1]}.`}else if(q<.5&&l>1){S.lvl[id]=l-1;auf='Wir üben noch ein bisschen die Grundlagen. Die nächste Runde wird leichter.'}}}
+ for(const w of W)if(w.lock&&!S.own.includes(w.id)){const[a,b]=LOCK[w.lock][1](S);if(a>=b){S.own.push(w.id);neu.push(w)}}
+ save();SND.tor();
+ zeig('spiel',`<div class="card mitte"><h1>${T0>G1?'Sieg!':T0===G1?'Unentschieden!':'Kopf hoch, weiter geht’s!'}</h1>${tafelGross(T0,G1,R.s)}<div class="gross" style="color:#d99a00">${id==='extra'?'💪':sterne(st)}</div><p style="font-size:20px"><b>${ok} von ${n}</b> beim ersten Versuch gelöst</p><p style="font-size:20px"><b>+${R.muenz} 🪙</b> für die Vereinskasse</p></div>
+ ${zaehlt?`<button class="card rangk" data-a="tabelle"><span>${medaille(pn)||'🏆'}</span><span><b class="d">Platz ${pn} im Turnier</b><small>${mv?pn<pv?`Du kletterst von Platz ${pv} hoch!`:pn>pv?`Vorher Platz ${pv}. Den holst du dir zurück!`:'Platz gehalten!':'Dein Einstieg in die Tabelle!'}</small></span><span>›</span></button>`:''}
+ ${voll?`<div class="card mitte"><h2>📅 ${spieltag(h)}. Spieltag komplett!</h2><p>Alle Spiele von heute sind geschafft. Siegprämie: <b>+5 🪙</b></p></div>`:''}
+ ${auf?`<div class="card">${rede(flo({mood:'froh',zeig:1}),`<b>${auf}</b>`)}</div>`:''}
+ ${karte?`<div class="card"><h3>Neue Karte im Album!</h3><div class="fakt" style="margin:8px 0 0"><span class="e">${karte[0]}</span><span>${tx(karte[1])}</span></div></div>`:''}
+ ${neu.map(w=>`<div class="card mitte"><h3>Erspielt: ${w.n} ${w.e}</h3></div>`).join('')}
+ <div style="display:grid;gap:10px">${dran?`<button class="btn w" data-a="merk" data-v="${dran}">Nächstes Spiel: ${ST[dran].g} ${ST[dran].e}</button>`:''}<button class="btn ${dran?'hell ':''}w" data-a="home">Zum Stadion</button>${id==='extra'?'':`<button class="btn hell w" data-a="los" data-v="${id}">Rückspiel gegen ${R.s.g}</button>`}<button class="btn hell w" data-a="shop" data-v="stadion">Münzen ausgeben</button></div>`)}
+
+/* ===== LADEN ===== */
+let shopT='stadion',shopW=null;
+const TAB=[['stadion','<b>🏟️</b>Stadion'],['kader','<b>🐸</b>Spieler'],['kopf','<b>🐹</b>Hantel'],['ball','<b>⚽</b>Bälle']];
+const angebot=()=>{const l=W.filter(w=>w.p>=30&&!S.own.includes(w.id));if(!l.length)return'';const d=iso().replace(/-/g,'');return l[(+d*7)%l.length].id};
+let ANG='',ANGT='';const preis=w=>{if(ANGT!==iso()){ANG=angebot();ANGT=iso()}return w.id===ANG?Math.ceil(w.p/2):w.p};
+function shop(t,behalt){if(t){shopT=t;if(!behalt)shopW=null}const w=WI[shopW],kl=shopT==='kopf',l=W.filter(x=>kl?['kopf','augen','hals','hand'].includes(x.c):x.c===shopT),hab=w&&S.own.includes(w.id);
+ const probe=w&&kl&&!hab?{...S.wear,[w.c]:w.id}:S.wear,vor=kl?`<div class="card" style="padding:8px"><div style="width:170px;margin:0 auto">${hantel({wear:probe,mood:'froh'})}</div></div>`:shopT==='stadion'||shopT==='kader'?`<div class="szene">${szene(w&&!hab?[...S.own,w.id]:S.own)}</div>`:'';
+ let k='';if(w){const p=preis(w),lk=w.lock&&!hab?LOCK[w.lock]:null,an=w.c==='ball'?S.ball===w.id:S.wear[w.c]===w.id,trag=['kopf','augen','hals','hand','ball'].includes(w.c);
+  k=`<div class="rueck t"><b>${['kopf','augen','hals','kader','stadion'].includes(w.c)?'':w.e+' '}${w.n}</b>${w.txt?`<br>${tx(w.txt)}`:''}<div style="margin-top:8px">${lk?`Das kannst du dir erspielen: ${tx(lk[0])} (${lk[1](S).join(' von ')})`:hab?(trag?`<button class="btn w" data-a="trag">${an?(w.c==='ball'?'Dein Ball':'Ausziehen'):w.c==='ball'?'Diesen Ball nehmen':'Anziehen'}</button>`:'Gehört dir!'):S.coins>=p?`<button class="btn w" data-a="kauf">Kaufen für ${p} 🪙</button>`:`Kostet ${p} 🪙. Dir fehlen noch ${p-S.coins}.`}</div></div>`}
+ const y=scrollY,war=$('#shop').classList.contains('on');zeig('shop',kopfz('Vereinsladen')+`<div class="tabs">${TAB.map(([i,n])=>`<button data-a="shop" data-v="${i}" class="${i===shopT?'an':''}">${n}</button>`).join('')}</div>${vor}<div class="card"><div class="grid">${l.map(x=>{const o=S.own.includes(x.id),an=x.c==='ball'?S.ball===x.id:S.wear[x.c]===x.id,p=preis(x);return `<button class="ware ${o?'hab':''} ${an?'an':''} ${x.id===shopW?'wahl':''}" data-a="ware" data-v="${x.id}">${!o&&!x.lock&&p<x.p?'<span class="hb">½ Preis</span>':''}${x.c==='kader'?`<span class="mini sp">${spielerSVG(x.id)}</span>`:x.c==='stadion'?`<span class="mini st0">${teilSVG(x.id)}</span>`:['kopf','augen','hals'].includes(x.c)?`<span class="mini">${hantel({wear:{[x.c]:x.id}})}</span>`:`<span class="e">${x.e}</span>`}${x.n}<span class="pr">${o?(an?'an':'✓'):x.lock?'🔒':p+' 🪙'}</span></button>`}).join('')}</div></div>${k}`);if(war&&!t)scrollTo(0,y)}
+function album(){zeig('album',kopfz('Album')+`<div class="card">${rede(flo({zeig:1}),`${S.cards.length} von 9 Karten. Für jedes neue Spiel bekommst du eine dazu.`)}</div><div class="card">${STN.map(s=>S.cards.includes(s.id)?`<div class="fakt"><span class="e">${s.f[0]}</span><span>${tx(s.f[1])}</span></div>`:`<div class="fakt zu"><span class="e">❔</span><span>Spiel gegen ${s.g}</span></div>`).join('')}</div>`)}
+function buero(){const z=STN.map(s=>{const x=S.stat[s.id];return `<tr><td>${s.e} ${tx(s.s)}</td><td>${x?`${Math.round(100*x[0]/x[1])} % von ${x[1]}`:'noch nicht geübt'}</td></tr>`}).slice(0,8).join('');
+ const lo=t=>t.k==='mc'?t.o[0]:t.k==='cmp'?`${t.A} ${t.a} ${t.B}`:t.why;
+ zeig('buero',kopfz('Trainerbüro')+`<div class="card"><h3>So läuft es</h3><p>${S.rounds} Spiele, ${S.goals} Tore, Bestmarke ${S.best} ${S.best===1?'Tag':'Tage'} am Stück. Gezählt wird, was beim ersten Versuch stimmt.</p><table>${z}</table></div>
+ <div class="card"><h3>Knifflige Aufgaben</h3>${S.mist.length?S.mist.slice(-6).reverse().map(m=>`<p style="padding:8px 0;border-bottom:1px solid var(--line)">${tx(m.t.q)}<br><b>${tx(lo(m.t))}</b></p>`).join(''):'<p>Gerade keine offen.</p>'}</div>
+ <div class="card"><h3>So helft ihr</h3><ul class="m" style="font-size:16px"><li style="font-size:17px">Fragt „Welches Trikot hat die Zahl an, g oder kg?“ statt die Lösung zu sagen.</li><li style="font-size:17px">Lasst Louis in der Küche schätzen: Butter ${tx('¼ kg')}, Nudeln ${tx('½ kg')}, Milch etwa 1 kg.</li><li style="font-size:17px">Lieber jeden Tag 10 bis 15 Minuten als einmal ganz lange.</li></ul></div>
+ <div class="card"><h3>Einstellungen</h3><label class="zeile">Tag der Mathearbeit<input type="date" id="ex" value="${S.exam}" style="width:180px"></label><label class="zeile">Aufgaben pro Spiel<select id="len" style="width:110px">${[9,12,15,18].map(n=>`<option ${n===S.len?'selected':''}>${n}</option>`).join('')}</select></label><div class="zeile">Aufgaben automatisch vorlesen<button class="btn hell" data-a="auto">${S.auto?'An':'Aus'}</button></div><p>Der Spielstand liegt nur auf diesem Gerät.</p><button class="btn hell" data-a="reset" style="margin-top:10px">Spielstand löschen</button></div>`)}
+
+/* ===== BEDIENUNG ===== */
+function taste(v){if(!A||A.fertig)return;SND.tipp();const t=A.t;
+ if(t.k==='num'){let w=A.w[A.akt];if(v==='⌫')w=w.slice(0,-1);else if(v===','){if(w.includes(','))return;w=(w||'0')+','}else if(w.length<7)w+=v;A.w[A.akt]=w}
+ else if(t.k==='feld'){if(v==='⌫'){if(A.w[A.akt]===''&&A.akt>0)A.akt--;A.w[A.akt]=''}else if(/\d/.test(v)){A.w[A.akt]=v;if(A.akt<4)A.akt++}}else return;malen()}
+const TU={
+ home:()=>{clearTimeout(warte);fansStill();home()},ton(){S.sound=!S.sound;save();home()},witz(){witz=pick(WITZE);SND.tipp();home()},merk:v=>merk(v),los:v=>los(v),vorles:v=>sag(ST[v].m.join(' ')),hoer:vorlesen,taste,pruef:pruefen,wahl,weiter,fort(){fansStill();fort()},ergebnis,
+ fak(v){if(A.fertig)return;A.akt=+v;malen()},
+ karte(v){v=+v;if(A.fertig)return;SND.tipp();const i=A.w.indexOf(v);if(i>=0){if(A.t.k==='trio')A.w.splice(i,1)}else if(A.t.k==='ord'||A.w.length<3)A.w.push(v);malen()},
+ raus(v){if(A.fertig)return;A.w.splice(+v,1);malen()},drauf(v){v=+v;if(A.fertig||A.w.includes(v))return;SND.tipp();A.w.push(v);malen()},runter(v){if(A.fertig)return;A.w=A.w.filter(x=>x!==+v);malen()},
+ shop:v=>shop(v),ware(v){shopW=v;SND.tipp();shop()},kauf(){const w=WI[shopW],p=preis(w);if(S.coins<p||S.own.includes(w.id))return;S.coins-=p;S.own.push(w.id);if(w.c==='ball')S.ball=w.id;else if(['kopf','augen','hals','hand'].includes(w.c))S.wear[w.c]=w.id;save();SND.geld();shop()},
+ trag(){const w=WI[shopW];if(w.c==='ball')S.ball=w.id;else if(S.wear[w.c]===w.id)delete S.wear[w.c];else S.wear[w.c]=w.id;save();shop()},album,buero,kalender:v=>kalender(v),tabelle,abwehr,look(){G0={...club(),da:1};gruenden()},
+ farbe(v,d){G0.name=$('#vn').value;G0[d.k]=v;gruenden(false)},muster(v){G0.name=$('#vn').value;G0.m=v;gruenden(false)},name(v){G0.name=v;gruenden(false)},
+ gruenden(){const n=$('#vn').value.trim()||G0.name||'FC Kilopower';S.club={name:n,c1:G0.c1,c2:G0.c2,m:G0.m};G0=null;save();SND.pfiff();home()},
+ auto(){S.auto=!S.auto;save();buero()},reset(){if(confirm('Wirklich alles löschen? Münzen, Stadion und Sterne sind dann weg.')){localStorage.removeItem(KEY);S=fresh();gruenden()}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&TU[b.dataset.a])TU[b.dataset.a](b.dataset.v,b.dataset)});
+document.addEventListener('change',e=>{if(e.target.id==='ex'&&e.target.value){S.exam=e.target.value;save()}if(e.target.id==='len'){S.len=+e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(!R||!A||A.fertig||!$('#spiel').classList.contains('on')||e.metaKey||e.ctrlKey)return;if(/^[\d]$/.test(e.key))taste(e.key);else if(e.key===','||e.key==='.'){if(document.querySelector('[data-v=","]:not(:disabled)'))taste(',')}else if(e.key==='Backspace')taste('⌫');else if(e.key==='Enter'&&['num','feld'].includes(A.t.k)){e.preventDefault();pruefen()}});
+if(new URLSearchParams(location.search).has('symbol')){document.body.className='sym';document.body.innerHTML=hantel({wear:{},mood:'froh',backe:1})}
+else{farben();S.club?home():gruenden();if('serviceWorker'in navigator&&location.protocol==='https:'&&location.host.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
